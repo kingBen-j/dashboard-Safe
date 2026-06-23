@@ -631,7 +631,7 @@ tr:hover td{background:rgba(255,255,255,.02)}
             <label>Fichier vidéo (upload vers le serveur)</label>
             <div class="upload-zone" id="ep-upload-zone" onclick="document.getElementById('ep-file-input').click()">
               <span class="material-symbols-outlined">cloud_upload</span>
-              <p>Cliquez ou glissez un fichier ici<br><strong>MP4, WebM, MKV</strong> — Max 500 MB</p>
+              <p>Cliquez ou glissez un fichier ici<br><strong>MP4, WebM, MKV, AVI, MOV…</strong> — Aucune limite de taille</p>
               <p id="ep-file-name" style="color:var(--accent);margin-top:6px;display:none"></p>
             </div>
             <input type="file" id="ep-file-input" accept="video/*,audio/*" style="display:none" onchange="SP.onFileSelect(this)"/>
@@ -1078,28 +1078,65 @@ const SP = {
   },
 
   async uploadFile(epId, file) {
-    return new Promise((resolve, reject) => {
-      const bar  = document.getElementById('ep-upload-bar');
-      const prog = document.getElementById('ep-upload-progress');
-      const lbl  = document.getElementById('ep-upload-label');
-      prog.style.display = '';
-      const fd = new FormData();
-      fd.append('video_file', file);
-      const xhr = new XMLHttpRequest();
-      xhr.open('POST', `${SP.cfg.base}/api/v1/episodes/${epId}/upload/`);
-      xhr.setRequestHeader('X-API-KEY', SP.cfg.key);
-      xhr.upload.onprogress = e => {
-        const pct = e.total ? Math.round(e.loaded/e.total*100) : 0;
-        bar.style.width = pct + '%';
-        lbl.textContent = `Upload… ${pct}%`;
-      };
-      xhr.onload = () => {
-        if (xhr.status < 300) { resolve(JSON.parse(xhr.responseText)); }
-        else { reject(new Error('Upload échoué: ' + xhr.status)); }
-      };
-      xhr.onerror = () => reject(new Error('Erreur réseau lors de l\'upload'));
-      xhr.send(fd);
-    });
+    const CHUNK = 5 * 1024 * 1024; // 5 MB par chunk — fonctionne pour tous les fichiers
+    const totalChunks = Math.ceil(file.size / CHUNK);
+    const uploadId    = `${epId}_${Date.now()}`;
+    const bar  = document.getElementById('ep-upload-bar');
+    const prog = document.getElementById('ep-upload-progress');
+    const lbl  = document.getElementById('ep-upload-label');
+    prog.style.display = '';
+    lbl.textContent = 'Préparation…';
+
+    const sizeMB = (file.size / 1024 / 1024).toFixed(1);
+
+    for (let i = 0; i < totalChunks; i++) {
+      const start = i * CHUNK;
+      const blob  = file.slice(start, start + CHUNK);
+      const fd    = new FormData();
+      fd.append('chunk',        blob);
+      fd.append('chunk_index',  i);
+      fd.append('total_chunks', totalChunks);
+      fd.append('filename',     file.name);
+      fd.append('upload_id',    uploadId);
+
+      await new Promise((resolve, reject) => {
+        const xhr = new XMLHttpRequest();
+        xhr.open('POST', `${SP.cfg.base}/api/v1/episodes/${epId}/upload-chunk/`);
+        xhr.setRequestHeader('X-API-KEY', SP.cfg.key);
+
+        xhr.upload.onprogress = e => {
+          const chunkPct   = e.total ? e.loaded / e.total : 1;
+          const globalPct  = Math.round(((i + chunkPct) / totalChunks) * 100);
+          bar.style.width  = globalPct + '%';
+          const sent = ((start + e.loaded) / 1024 / 1024).toFixed(1);
+          lbl.textContent  = `Envoi ${sent} Mo / ${sizeMB} Mo (${globalPct}%)`;
+        };
+
+        xhr.onload = () => {
+          if (xhr.status < 300) {
+            const data = JSON.parse(xhr.responseText);
+            if (data.error === 'chunks_missing') {
+              reject(new Error(`Chunks manquants : ${data.missing.join(', ')}`));
+            } else {
+              resolve(data);
+            }
+          } else {
+            reject(new Error(`Chunk ${i} échoué (HTTP ${xhr.status})`));
+          }
+        };
+        xhr.onerror = () => reject(new Error('Erreur réseau chunk ' + i));
+        xhr.send(fd);
+      });
+
+      // Dernière itération : assembler côté serveur
+      if (i === totalChunks - 1) {
+        lbl.textContent = 'Assemblage du fichier…';
+        bar.style.width = '100%';
+      }
+    }
+
+    lbl.textContent = '✓ Upload terminé !';
+    setTimeout(() => { prog.style.display = 'none'; bar.style.width = '0%'; }, 2500);
   },
 
   /* ══════════════════════════════
