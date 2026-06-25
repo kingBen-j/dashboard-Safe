@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8"/>
@@ -498,7 +498,7 @@ tr:hover td{background:rgba(255,255,255,.02)}
 
     <!-- ════ LIVES ════ -->
     <div class="section" id="section-lives">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:8px">
         <div style="display:flex;gap:8px">
           <div class="seg" id="live-filter">
             <button class="seg-btn active" data-filter="">Tous</button>
@@ -507,11 +507,93 @@ tr:hover td{background:rgba(255,255,255,.02)}
             <button class="seg-btn" data-filter="ended">Terminés</button>
           </div>
         </div>
-        <button class="btn btn-accent" onclick="SP.openLiveModal(null)">
-          <span class="material-symbols-outlined" style="font-size:16px;font-variation-settings:'FILL' 1">sensors</span>
-          Nouveau live
-        </button>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-success" id="btn-native-live" onclick="SP.nativeLive.toggle()">
+            <span class="material-symbols-outlined" style="font-size:16px;font-variation-settings:'FILL' 1">mic</span>
+            Live Natif
+          </button>
+          <button class="btn btn-accent" onclick="SP.openLiveModal(null)">
+            <span class="material-symbols-outlined" style="font-size:16px;font-variation-settings:'FILL' 1">sensors</span>
+            Nouveau live
+          </button>
+        </div>
       </div>
+
+      <!-- ── Panneau Live Natif ── -->
+      <div id="native-live-panel" style="display:none;margin-bottom:16px;border-radius:14px;border:1px solid rgba(159,247,0,.25);overflow:hidden;background:linear-gradient(145deg,#0a1a0e,#0e1c11)">
+
+        <!-- Étape 1 : configuration -->
+        <div id="nlp-setup" style="padding:20px">
+          <p style="font-weight:700;font-size:.95rem;margin-bottom:14px;display:flex;align-items:center;gap:8px">
+            <span class="material-symbols-outlined" style="font-size:18px;color:var(--accent);font-variation-settings:'FILL' 1">broadcast_on_home</span>
+            Démarrer un live natif
+          </p>
+          <div class="field" style="margin-bottom:12px">
+            <label>Titre du live</label>
+            <input id="nlp-title" type="text" placeholder="Ex: Podcast du soir, Session live…" style="background:#081008;border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:9px 12px;color:#dff0d9;font-size:.88rem;width:100%;outline:none"/>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-success" onclick="SP.nativeLive.start('audio')">
+              <span class="material-symbols-outlined" style="font-size:16px;font-variation-settings:'FILL' 1">mic</span>
+              Audio seulement (micro)
+            </button>
+            <button class="btn btn-ghost" onclick="SP.nativeLive.start('video')">
+              <span class="material-symbols-outlined" style="font-size:16px;font-variation-settings:'FILL' 1">videocam</span>
+              Vidéo + Audio (caméra)
+            </button>
+            <button class="btn btn-danger" onclick="SP.nativeLive.hide()">Annuler</button>
+          </div>
+        </div>
+
+        <!-- Étape 2 : en cours -->
+        <div id="nlp-live" style="display:none">
+          <!-- Header statut -->
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 20px;border-bottom:1px solid rgba(255,255,255,.06)">
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="width:8px;height:8px;border-radius:50%;background:#ff4455;box-shadow:0 0 8px #ff4455;animation:pulse 1.2s infinite;display:inline-block"></span>
+              <span style="font-weight:700;font-size:.9rem" id="nlp-status">Connexion…</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="font-family:monospace;font-size:1rem;font-weight:900;color:var(--accent)" id="nlp-timer">00:00</span>
+              <button class="btn btn-danger btn-sm" onclick="SP.nativeLive.stop()">
+                <span class="material-symbols-outlined" style="font-size:15px">stop_circle</span>Arrêter
+              </button>
+            </div>
+          </div>
+          <!-- Corps -->
+          <div style="padding:16px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+            <!-- Aperçu vidéo (masqué en audio) -->
+            <video id="nlp-preview" autoplay muted playsinline style="display:none;width:180px;height:101px;object-fit:cover;border-radius:8px;background:#000;flex-shrink:0"></video>
+            <!-- VU meter -->
+            <div id="nlp-vu" style="display:flex;gap:2px;align-items:flex-end;height:36px;flex-shrink:0">
+              <div style="width:4px;background:var(--accent);border-radius:2px;height:4px"></div>
+              <div style="width:4px;background:var(--accent);border-radius:2px;height:4px"></div>
+              <div style="width:4px;background:var(--accent);border-radius:2px;height:4px"></div>
+              <div style="width:4px;background:var(--accent);border-radius:2px;height:4px"></div>
+              <div style="width:4px;background:var(--accent);border-radius:2px;height:4px"></div>
+              <div style="width:4px;background:var(--accent);border-radius:2px;height:4px"></div>
+              <div style="width:4px;background:var(--accent);border-radius:2px;height:4px"></div>
+              <div style="width:4px;background:var(--accent);border-radius:2px;height:4px"></div>
+              <div style="width:4px;background:var(--accent);border-radius:2px;height:4px"></div>
+              <div style="width:4px;background:var(--accent);border-radius:2px;height:4px"></div>
+              <div style="width:4px;background:var(--accent);border-radius:2px;height:4px"></div>
+              <div style="width:4px;background:var(--accent);border-radius:2px;height:4px"></div>
+              <div style="width:4px;background:var(--accent);border-radius:2px;height:4px"></div>
+              <div style="width:4px;background:var(--accent);border-radius:2px;height:4px"></div>
+              <div style="width:4px;background:var(--accent);border-radius:2px;height:4px"></div>
+              <div style="width:4px;background:var(--accent);border-radius:2px;height:4px"></div>
+            </div>
+            <div>
+              <p style="font-size:.85rem;color:rgba(255,255,255,.6);margin-bottom:6px" id="nlp-desc">En diffusion — vos auditeurs vous entendent en direct.</p>
+              <a id="nlp-link" href="#" target="_blank" style="font-size:.78rem;color:var(--accent);font-weight:600;display:inline-flex;align-items:center;gap:4px">
+                <span class="material-symbols-outlined" style="font-size:14px">open_in_new</span>
+                Voir la page live
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div class="lives-grid" id="lives-grid"></div>
     </div>
 
@@ -1616,6 +1698,162 @@ const SP = {
   },
 
 };
+
+/* ═══════════════════════════════════════════════
+   LIVE NATIF — diffusion directe (audio ou vidéo)
+═══════════════════════════════════════════════ */
+SP.nativeLive = (function() {
+  var _stream = null, _recorder = null, _sid = null;
+  var _analyser = null, _vuAnim = null;
+  var _timerInterval = null, _seconds = 0;
+
+  function fmt(s) {
+    return String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0');
+  }
+
+  function vuTick() {
+    if (!_analyser) return;
+    var buf = new Uint8Array(_analyser.frequencyBinCount);
+    _analyser.getByteFrequencyData(buf);
+    var bars = document.querySelectorAll('#nlp-vu div');
+    var step = Math.floor(buf.length / bars.length);
+    bars.forEach(function(b, i) {
+      var v = (buf[i * step] || 0) / 255;
+      b.style.height = Math.max(4, Math.round(v * 36)) + 'px';
+    });
+    _vuAnim = requestAnimationFrame(vuTick);
+  }
+
+  function apiFetch(method, path, body, isBinary) {
+    var headers = { 'X-API-KEY': SP.cfg.key };
+    var opts = { method: method, headers: headers };
+    if (body) {
+      if (isBinary) { headers['Content-Type'] = 'application/octet-stream'; opts.body = body; }
+      else { headers['Content-Type'] = 'application/json'; opts.body = JSON.stringify(body); }
+    }
+    return fetch(SP.cfg.base + '/api/v1' + path, opts);
+  }
+
+  return {
+    toggle() {
+      var panel = document.getElementById('native-live-panel');
+      if (panel.style.display === 'none') this.show(); else if (!_sid) this.hide();
+    },
+
+    show() {
+      document.getElementById('native-live-panel').style.display = 'block';
+      document.getElementById('nlp-setup').style.display = 'block';
+      document.getElementById('nlp-live').style.display = 'none';
+      var t = document.getElementById('nlp-title');
+      if (t) t.value = '';
+    },
+
+    hide() {
+      if (_sid) { this.stop(); return; }
+      document.getElementById('native-live-panel').style.display = 'none';
+    },
+
+    async start(mode) {
+      var constraints = mode === 'video'
+        ? { audio: true, video: { width: 1280, height: 720 } }
+        : { audio: true, video: false };
+
+      var stream;
+      try {
+        stream = await navigator.mediaDevices.getUserMedia(constraints);
+      } catch(e) {
+        SP.toast('Accès micro/caméra refusé : ' + e.message, 'error');
+        return;
+      }
+      _stream = stream;
+
+      // VU meter
+      try {
+        var ctx = new AudioContext();
+        _analyser = ctx.createAnalyser();
+        _analyser.fftSize = 64;
+        ctx.createMediaStreamSource(stream).connect(_analyser);
+        vuTick();
+      } catch(e) {}
+
+      // Aperçu vidéo
+      var preview = document.getElementById('nlp-preview');
+      if (mode === 'video') { preview.srcObject = stream; preview.style.display = 'block'; }
+      else { preview.style.display = 'none'; }
+
+      // Choisir le format WebM
+      var hasVideo = mode === 'video';
+      var mime = hasVideo
+        ? (MediaRecorder.isTypeSupported('video/webm;codecs=vp8,opus') ? 'video/webm;codecs=vp8,opus' : 'video/webm')
+        : (MediaRecorder.isTypeSupported('audio/webm;codecs=opus')      ? 'audio/webm;codecs=opus'     : 'audio/webm');
+
+      var title = (document.getElementById('nlp-title').value || 'Live SafePlace').trim();
+
+      // Démarrer la session sur le serveur
+      var res, data;
+      try {
+        res = await apiFetch('POST', '/live/native/start/', { title: title, mime_type: mime });
+        data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Erreur serveur');
+      } catch(e) {
+        SP.toast('Impossible de démarrer : ' + e.message, 'error');
+        stream.getTracks().forEach(t => t.stop());
+        _stream = null;
+        return;
+      }
+      _sid = data.stream_id;
+
+      // Passer à la vue "en live"
+      document.getElementById('nlp-setup').style.display = 'none';
+      document.getElementById('nlp-live').style.display = 'block';
+      document.getElementById('nlp-status').textContent = 'En direct';
+      document.getElementById('nlp-desc').textContent = hasVideo
+        ? 'Diffusion vidéo en cours — vos spectateurs vous voient en direct.'
+        : 'Diffusion audio en cours — vos auditeurs vous entendent en direct.';
+      var liveLink = document.getElementById('nlp-link');
+      if (liveLink) liveLink.href = SP.cfg.base.replace(/\/api.*/, '') + '/live/';
+
+      // Bouton dashboard : changer en rouge
+      var btn = document.getElementById('btn-native-live');
+      if (btn) { btn.className = 'btn btn-danger'; btn.innerHTML = '<span class="material-symbols-outlined" style="font-size:16px;font-variation-settings:\'FILL\' 1">stop_circle</span> Arrêter le live'; }
+
+      // Chrono
+      _seconds = 0;
+      _timerInterval = setInterval(function() {
+        _seconds++;
+        var el = document.getElementById('nlp-timer');
+        if (el) el.textContent = fmt(_seconds);
+      }, 1000);
+
+      // MediaRecorder → push chunks
+      _recorder = new MediaRecorder(stream, { mimeType: mime });
+      _recorder.ondataavailable = function(e) {
+        if (!e.data || e.data.size === 0 || !_sid) return;
+        apiFetch('POST', '/live/native/' + _sid + '/push/', e.data, true).catch(() => {});
+      };
+      _recorder.start(500);
+    },
+
+    async stop() {
+      if (_recorder) { try { _recorder.stop(); } catch(e) {} _recorder = null; }
+      if (_stream)   { _stream.getTracks().forEach(t => t.stop()); _stream = null; }
+      if (_vuAnim)   { cancelAnimationFrame(_vuAnim); _vuAnim = null; }
+      if (_timerInterval) { clearInterval(_timerInterval); _timerInterval = null; }
+      var preview = document.getElementById('nlp-preview');
+      if (preview) { preview.srcObject = null; preview.style.display = 'none'; }
+      if (_sid) {
+        try { await apiFetch('POST', '/live/native/' + _sid + '/stop/'); } catch(e) {}
+        _sid = null;
+      }
+      // Reset panel
+      document.getElementById('native-live-panel').style.display = 'none';
+      var btn = document.getElementById('btn-native-live');
+      if (btn) { btn.className = 'btn btn-success'; btn.innerHTML = '<span class="material-symbols-outlined" style="font-size:16px;font-variation-settings:\'FILL\' 1">mic</span> Live Natif'; }
+      SP.toast('Live terminé.', 'success');
+      SP.sections.lives.load();
+    }
+  };
+})();
 
 /* ═══ INIT ═══ */
 document.addEventListener('DOMContentLoaded', () => SP.boot());
