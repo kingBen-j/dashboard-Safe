@@ -1,18 +1,18 @@
-!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
 <title>SafePlace Studio</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@300..700,0..1" rel="stylesheet"/>
 <style>
 /* ═══════════════ VARIABLES ═══════════════ */
 :root{
-  --bg:#06100a;--sb:#080f0b;--card:#0e1c11;--card2:#131f15;
-  --border:rgba(159,247,0,.1);--border2:rgba(159,247,0,.18);
+  --bg:#081409;--sb:#0a160f;--card:#111f16;--card2:#15251a;
+  --border:rgba(159,247,0,.13);--border2:rgba(159,247,0,.26);
   --accent:#9ff700;--accent-dim:rgba(159,247,0,.13);
-  --text:#dff0d9;--muted:#5a7a5c;--muted2:#3d5c40;
+  --text:#edf6e9;--muted:#96b39b;--muted2:#5f7f64;
   --danger:#ff4455;--warn:#f59e0b;--info:#38bdf8;
   --radius:14px;--radius-sm:8px;--sidebar-w:240px;
   --transition:.18s ease;
@@ -21,6 +21,15 @@
 /* ═══════════════ RESET ═══════════════ */
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{height:100%;font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);font-size:14px;-webkit-font-smoothing:antialiased}
+/* Fond ambiant — halos lime/cyan sur la base sombre + trame de points discrète */
+body{
+  background:
+    radial-gradient(rgba(159,247,0,.028) 1px, transparent 1.4px) 0 0 / 30px 30px,
+    radial-gradient(1100px 700px at 82% -15%, rgba(159,247,0,.10), transparent 60%),
+    radial-gradient(900px 620px at -12% 112%, rgba(56,189,248,.07), transparent 60%),
+    radial-gradient(750px 520px at 112% 88%, rgba(159,247,0,.055), transparent 55%),
+    linear-gradient(160deg, #08130c 0%, var(--bg) 45%);
+}
 a{text-decoration:none;color:inherit}
 button{cursor:pointer;font-family:inherit}
 input,textarea,select{font-family:inherit}
@@ -35,12 +44,19 @@ input,textarea,select{font-family:inherit}
 #login-screen{
   display:flex;align-items:center;justify-content:center;
   min-height:100vh;padding:24px;
-  background:radial-gradient(ellipse 70% 60% at 50% 0%, rgba(159,247,0,.08) 0%, transparent 70%),var(--bg);
+  background:
+    radial-gradient(rgba(159,247,0,.03) 1px, transparent 1.4px) 0 0 / 30px 30px,
+    radial-gradient(ellipse 70% 60% at 50% 0%, rgba(159,247,0,.12) 0%, transparent 70%),
+    radial-gradient(ellipse 55% 50% at 85% 100%, rgba(56,189,248,.07) 0%, transparent 70%),
+    radial-gradient(ellipse 45% 45% at 8% 85%, rgba(159,247,0,.06) 0%, transparent 70%),
+    var(--bg);
 }
 .login-box{
   width:100%;max-width:420px;
-  background:var(--card);border:1px solid var(--border2);
+  background:linear-gradient(180deg, #112215 0%, var(--card) 100%);
+  border:1px solid var(--border2);
   border-radius:24px;padding:40px 36px;
+  box-shadow:0 24px 80px rgba(0,0,0,.45), 0 0 0 1px rgba(159,247,0,.04), 0 0 60px rgba(159,247,0,.05);
 }
 .login-logo{display:flex;align-items:center;gap:10px;margin-bottom:32px}
 .login-logo-icon{width:44px;height:44px;border-radius:12px;background:var(--accent);display:flex;align-items:center;justify-content:center}
@@ -87,7 +103,8 @@ input,textarea,select{font-family:inherit}
 /* ═══════════════ SIDEBAR ═══════════════ */
 #sidebar{
   width:var(--sidebar-w);flex-shrink:0;
-  background:var(--sb);border-right:1px solid var(--border);
+  background:linear-gradient(180deg, #0b1610 0%, var(--sb) 35%, #060b08 100%);
+  border-right:1px solid var(--border);
   display:flex;flex-direction:column;overflow-y:auto;
   transition:transform var(--transition);
 }
@@ -154,8 +171,12 @@ input,textarea,select{font-family:inherit}
 .table-title{font-weight:700;font-size:.95rem}
 .table-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .search-box{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius-sm);padding:7px 12px}
-.search-box input{background:transparent;border:none;outline:none;color:var(--text);font-size:.85rem;width:160px}
+.search-box input{background:transparent;border:none;outline:none;color:var(--text);font-size:.85rem;width:160px;min-width:0}
 .search-box .material-symbols-outlined{color:var(--muted);font-size:17px}
+/* Le tableau peut dépasser sa carte : on le fait défiler horizontalement au lieu de le rogner */
+.table-wrap>div[id$="-body"]{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.scroll-hint{display:flex;align-items:center;gap:6px;padding:7px 18px;font-size:.7rem;color:var(--muted);background:rgba(255,255,255,.03);border-bottom:1px solid var(--border)}
+.scroll-hint .material-symbols-outlined{font-size:15px;color:var(--accent)}
 table{width:100%;border-collapse:collapse}
 thead tr{border-bottom:1px solid var(--border)}
 th{padding:10px 16px;text-align:left;font-size:.72rem;font-weight:700;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
@@ -299,13 +320,142 @@ tr:hover td{background:rgba(255,255,255,.02)}
 
 /* ═══════════════ RESPONSIVE ═══════════════ */
 @media(max-width:768px){
-  #sidebar{position:fixed;left:0;top:0;bottom:0;z-index:100;transform:translateX(-100%)}
-  #sidebar.open{transform:none}
-  #content{padding:16px}
-  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  #sidebar{position:fixed;left:0;top:0;bottom:0;z-index:100;transform:translateX(-100%);padding-top:env(safe-area-inset-top)}
+  #sidebar.open{transform:none;box-shadow:0 0 60px rgba(0,0,0,.6)}
+  #sidebar-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:99}
+  #sidebar-backdrop.open{display:block}
+  #content{padding:16px;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+  #topbar{padding:12px 16px;padding-top:calc(12px + env(safe-area-inset-top))}
+  #page-title{font-size:1rem}
+  .stats-grid{grid-template-columns:repeat(2,1fr);gap:10px}
   .two-col{grid-template-columns:1fr}
   .lives-grid{grid-template-columns:1fr}
+
+  /* En-têtes de tableau : outils sur toute la largeur, empilés proprement */
+  .table-head{padding:12px}
+  .table-tools{width:100%}
+  .search-box{flex:1;width:auto;min-width:0}
+  .search-box input{width:100%}
+  th{padding:9px 12px;font-size:.68rem}
+  td{padding:10px 12px;font-size:.82rem}
+  .td-truncate{max-width:140px}
+
+  /* Formulaires : une seule colonne, boutons de modale qui s'empilent */
+  .field-row{grid-template-columns:1fr}
+  .modal-footer{flex-wrap:wrap}
+  .modal-footer .btn{flex:1;justify-content:center}
+  .modal-header{padding:16px 16px 0}
+  .modal-body{padding:16px}
+
+  /* Cartes stats/live un peu plus compactes */
+  .stat-card{padding:14px}
+  .stat-val{font-size:1.5rem}
+  .live-card{padding:16px}
 }
+
+@media(max-width:400px){
+  .stats-grid{grid-template-columns:1fr 1fr;gap:8px}
+  #content{padding:12px}
+  .table-tools{flex-direction:column;align-items:stretch}
+  .table-tools .btn{width:100%;justify-content:center}
+}
+
+@media(max-width:480px){
+  #login-screen{padding:16px}
+  .login-box{padding:28px 20px;border-radius:18px}
+  .field-row{grid-template-columns:1fr}
+}
+
+/* ═══════════════ FINITION PRO ═══════════════ */
+::selection{background:rgba(159,247,0,.3);color:#eafce0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-thumb{background:rgba(159,247,0,.18);border-radius:99px}
+::-webkit-scrollbar-thumb:hover{background:rgba(159,247,0,.32)}
+
+/* Topbar : dégradé + liseré lumineux */
+#topbar{
+  background:linear-gradient(180deg, rgba(17,31,22,.92), rgba(10,20,14,.88));
+  border-bottom:1px solid var(--border2);
+}
+#page-title{display:flex;align-items:center;gap:9px;letter-spacing:.01em}
+#page-title::before{
+  content:'';width:8px;height:8px;border-radius:3px;background:var(--accent);
+  box-shadow:0 0 12px rgba(159,247,0,.8);flex-shrink:0;
+}
+
+/* Sidebar : item actif lumineux */
+.sb-item{border:1px solid transparent}
+.sb-item.active{
+  background:linear-gradient(90deg, rgba(159,247,0,.16), rgba(159,247,0,.05));
+  border-color:rgba(159,247,0,.22);
+  box-shadow:inset 0 0 18px rgba(159,247,0,.05);
+}
+.sb-item:hover{transform:translateX(2px)}
+.sb-item{transition:all var(--transition), transform .15s ease}
+
+/* Cartes stats : relief + halo au survol */
+.stat-card{
+  background:linear-gradient(160deg, var(--card2) 0%, var(--card) 70%);
+  box-shadow:0 4px 18px rgba(0,0,0,.25);
+}
+.stat-card:hover{
+  border-color:var(--border2);
+  transform:translateY(-3px);
+  box-shadow:0 12px 32px rgba(0,0,0,.4), 0 0 24px rgba(159,247,0,.06);
+}
+.stat-val{letter-spacing:-.02em}
+.stat-icon{box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
+
+/* Tableaux : zébrage discret + lignes plus lisibles */
+.table-wrap{
+  background:linear-gradient(170deg, var(--card2) 0%, var(--card) 60%);
+  box-shadow:0 6px 24px rgba(0,0,0,.28);
+}
+.table-head{background:rgba(255,255,255,.02)}
+th{color:var(--muted);font-size:.7rem}
+td{padding:13px 16px;line-height:1.45}
+tbody tr:nth-child(even) td{background:rgba(255,255,255,.018)}
+tr:hover td{background:rgba(159,247,0,.045)}
+
+/* Boutons : micro-interactions */
+.btn{transition:all var(--transition), transform .12s ease}
+.btn:active{transform:scale(.96)}
+.btn-accent{box-shadow:0 4px 18px rgba(159,247,0,.28)}
+.btn-accent:hover{box-shadow:0 8px 26px rgba(159,247,0,.4)}
+
+/* Champs : fond plus clair + anneau de focus */
+.field input,.field select,.field textarea{
+  background:rgba(255,255,255,.055);
+  border-color:rgba(255,255,255,.12);
+}
+.field input:focus,.field select:focus,.field textarea:focus{
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px rgba(159,247,0,.12);
+  background:rgba(255,255,255,.075);
+}
+.field label{color:var(--muted)}
+.search-box:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(159,247,0,.1)}
+
+/* Modals : relief premium */
+.modal-box{
+  background:linear-gradient(170deg, #16281c 0%, var(--card) 55%);
+  box-shadow:0 40px 100px rgba(0,0,0,.65), 0 0 0 1px rgba(159,247,0,.06), 0 0 80px rgba(159,247,0,.05);
+}
+.modal-header h2{display:flex;align-items:center;gap:8px}
+.modal-header h2::before{
+  content:'';width:6px;height:18px;border-radius:3px;background:var(--accent);flex-shrink:0;
+}
+
+/* Chips de filtre */
+.filter-chip:hover{transform:translateY(-1px);color:var(--text)}
+
+/* Messages : survol */
+.msg-item{transition:background var(--transition)}
+.msg-item:hover{background:rgba(255,255,255,.03)}
+
+/* Sections : transition d'entrée plus douce */
+.section.active{animation:fadeIn .28s ease}
 </style>
 </head>
 <body>
@@ -323,12 +473,12 @@ tr:hover td{background:rgba(255,255,255,.02)}
     <p class="login-tagline">Connectez-vous à votre backend Django pour gérer tout votre contenu depuis ce tableau de bord.</p>
     <div class="field">
       <label>URL de votre API Django</label>
-      <input id="inp-base" type="url" placeholder="http://127.0.0.1:8000" value="http://127.0.0.1:8000"/>
-      <p class="field-hint">Ex: https://votre-app.railway.app</p>
+      <input id="inp-base" type="url" placeholder="https://mondomaine.com"/>
+      <p class="field-hint">Ex: https://mondomaine.com</p>
     </div>
     <div class="field">
       <label>Clé API (DASHBOARD_API_KEY)</label>
-      <input id="inp-key" type="password" placeholder="safeplace_secret_dashboard_key_2026"/>
+      <input id="inp-key" type="password" placeholder="Collez votre DASHBOARD_API_KEY…"/>
     </div>
     <div id="login-error" style="display:none;color:var(--danger);font-size:.82rem;margin-bottom:12px;padding:10px;background:rgba(255,68,85,.1);border-radius:8px"></div>
     <button class="btn btn-accent btn-full" onclick="SP.login()">
@@ -342,6 +492,8 @@ tr:hover td{background:rgba(255,255,255,.02)}
 <!-- ═══════ APP SHELL ═══════ -->
 <div id="app">
 <div class="app-layout">
+
+<div id="sidebar-backdrop" onclick="document.getElementById('sidebar').classList.remove('open');this.classList.remove('open')"></div>
 
 <!-- Sidebar -->
 <aside id="sidebar">
@@ -372,8 +524,14 @@ tr:hover td{background:rgba(255,255,255,.02)}
       <span class="material-symbols-outlined">smart_display</span>Vidéos
     </div>
     <div class="sb-item" data-section="lives">
-      <span class="material-symbols-outlined">sensors</span>Lives
-      <span class="sb-badge green" id="badge-lives" style="display:none">0</span>
+      <span class="material-symbols-outlined">sensors</span>Multistream
+      <span class="sb-badge green" id="badge-lives" style="display:none">LIVE</span>
+    </div>
+    <div class="sb-item" data-section="events">
+      <span class="material-symbols-outlined">event</span>Événements
+    </div>
+    <div class="sb-item" data-section="categories">
+      <span class="material-symbols-outlined">category</span>Catégories
     </div>
   </nav>
 
@@ -407,7 +565,7 @@ tr:hover td{background:rgba(255,255,255,.02)}
 <main id="main">
   <div id="topbar">
     <div style="display:flex;align-items:center;gap:12px">
-      <button id="sb-toggle" class="btn btn-ghost btn-icon" style="display:none" onclick="document.getElementById('sidebar').classList.toggle('open')">
+      <button id="sb-toggle" class="btn btn-ghost btn-icon" style="display:none" onclick="document.getElementById('sidebar').classList.toggle('open');document.getElementById('sidebar-backdrop').classList.toggle('open')">
         <span class="material-symbols-outlined">menu</span>
       </button>
       <span id="page-title">Vue d'ensemble</span>
@@ -496,105 +654,337 @@ tr:hover td{background:rgba(255,255,255,.02)}
       </div>
     </div>
 
-    <!-- ════ LIVES ════ -->
+    <!-- ════ MULTISTREAM ════ -->
     <div class="section" id="section-lives">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:8px">
-        <div style="display:flex;gap:8px">
-          <div class="seg" id="live-filter">
-            <button class="seg-btn active" data-filter="">Tous</button>
-            <button class="seg-btn" data-filter="live">🔴 En direct</button>
-            <button class="seg-btn" data-filter="scheduled">Programmés</button>
-            <button class="seg-btn" data-filter="ended">Terminés</button>
-          </div>
+      <style>
+        .ms-layout{display:grid;grid-template-columns:1fr 320px;gap:18px}
+        @media(max-width:900px){.ms-layout{grid-template-columns:1fr}}
+        .ms-card{background:var(--card2);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
+        .ms-card h3{font-size:.72rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px}
+        .ms-status-bar{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:var(--radius-sm);background:var(--card);border:1px solid var(--border);margin-bottom:18px}
+        .ms-dot{width:10px;height:10px;border-radius:50%;background:var(--muted);flex-shrink:0;transition:background .3s}
+        .ms-dot.live{background:#ff4455;box-shadow:0 0 10px rgba(255,68,85,.7);animation:msPulse 1.4s ease-in-out infinite}
+        .ms-dot.error{background:var(--warn)}
+        @keyframes msPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.4)}}
+        .ms-status-label{font-weight:800;font-size:.9rem}
+        .ms-timer{font-family:'Montserrat',monospace;font-size:1.1rem;font-weight:900;color:var(--accent);margin-left:auto;display:none}
+        .ms-timer.on{display:block}
+        .ms-platform-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+        .ms-pill{display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border-radius:99px;font-size:.76rem;font-weight:700;border:1px solid var(--border);color:var(--muted);transition:all .25s}
+        .ms-pill.on{border-color:rgba(159,247,0,.35);color:var(--accent);background:rgba(159,247,0,.08)}
+        .ms-pill.live-on{border-color:rgba(255,68,85,.4);color:#ff4455;background:rgba(255,68,85,.08)}
+        .ms-pill .pdot{width:7px;height:7px;border-radius:50%;background:currentColor;flex-shrink:0}
+        .rtmp-field{margin-bottom:13px}
+        .rtmp-field label{display:flex;align-items:center;gap:7px;font-size:.72rem;font-weight:700;color:var(--muted);margin-bottom:5px;text-transform:uppercase;letter-spacing:.04em}
+        .rtmp-field input{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:var(--radius-sm);padding:9px 12px;color:var(--text);font-size:.82rem;outline:none;font-family:monospace;transition:border-color .2s;box-sizing:border-box}
+        .rtmp-field input:focus{border-color:var(--accent);box-shadow:0 0 0 2px rgba(159,247,0,.1)}
+        .rtmp-field .hint{font-size:.67rem;color:var(--muted);margin-top:3px}
+        .rtmp-badge{display:none;align-items:center;gap:5px;margin-top:4px;font-size:.7rem;font-weight:700;color:var(--accent)}
+        .rtmp-badge.on{display:flex}
+        .rtmp-clear{display:none;align-items:center;gap:3px;margin-left:auto;background:none;border:none;color:var(--danger);cursor:pointer;font-size:.65rem;font-weight:700;padding:0;font-family:inherit;text-transform:none;letter-spacing:0}
+        .rtmp-clear.on{display:flex}
+        .rtmp-clear:hover{text-decoration:underline}
+        .ms-go-btn{width:100%;padding:14px;font-size:1rem;font-weight:800;letter-spacing:.03em;border-radius:99px;border:none;background:var(--accent);color:#002210;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:all .2s;box-shadow:0 0 24px rgba(159,247,0,.25)}
+        .ms-go-btn:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 0 36px rgba(159,247,0,.4)}
+        .ms-go-btn:disabled{opacity:.4;cursor:not-allowed}
+        .ms-stop-btn{width:100%;padding:14px;font-size:1rem;font-weight:800;border-radius:99px;border:none;background:rgba(255,68,85,.15);color:#ff4455;cursor:pointer;display:none;align-items:center;justify-content:center;gap:10px;border:1px solid rgba(255,68,85,.3);transition:all .2s}
+        .ms-stop-btn:hover{background:rgba(255,68,85,.28)}
+        .ms-ffmpeg-warn{display:none;padding:10px 14px;border-radius:var(--radius-sm);background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.25);color:var(--warn);font-size:.8rem;margin-bottom:14px}
+        .q-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:16px}
+        .q-opt{padding:9px 8px;border-radius:var(--radius-sm);border:1px solid var(--border);background:rgba(255,255,255,.03);cursor:pointer;text-align:center;font-size:.78rem;font-weight:700;color:var(--muted);transition:all .2s}
+        .q-opt.active{background:rgba(159,247,0,.1);border-color:rgba(159,247,0,.3);color:var(--accent)}
+        .ms-alert{display:none;padding:10px 14px;border-radius:var(--radius-sm);font-size:.82rem;font-weight:600;margin-bottom:14px}
+        .ms-alert.error{background:rgba(255,68,85,.1);border:1px solid rgba(255,68,85,.25);color:#ff4455}
+        .ms-alert.success{background:rgba(159,247,0,.08);border:1px solid rgba(159,247,0,.2);color:var(--accent)}
+        .ms-alert.info{background:rgba(56,189,248,.08);border:1px solid rgba(56,189,248,.2);color:var(--info)}
+        .ms-stat-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--border)}
+        .ms-stat-row:last-child{border-bottom:none}
+        .ms-stat-label{font-size:.73rem;color:var(--muted)}
+        .ms-stat-val{font-weight:800;font-size:.88rem}
+        .ms-studio-link{display:flex;align-items:center;gap:8px;padding:12px 16px;border-radius:var(--radius-sm);background:rgba(159,247,0,.08);border:1px solid rgba(159,247,0,.2);color:var(--accent);font-size:.82rem;font-weight:700;text-decoration:none;transition:all .2s;margin-top:14px}
+        .ms-studio-link:hover{background:rgba(159,247,0,.15)}
+        .ms-preview-wrap{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:var(--radius-sm);overflow:hidden;margin-bottom:12px}
+        #ms-preview-video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:block}
+        .ms-preview-off{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--muted);font-size:.82rem}
+        .ms-preview-off .material-symbols-outlined{font-size:40px;opacity:.3}
+        .ms-dev-select{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:var(--radius-sm);padding:8px 12px;color:var(--text);font-size:.8rem;outline:none;font-family:inherit;cursor:pointer}
+        .ms-dev-select:focus{border-color:var(--accent)}
+        .ms-cam-btn{display:flex;align-items:center;gap:7px;padding:9px 16px;border-radius:99px;border:1px solid var(--border);background:rgba(255,255,255,.05);color:var(--text);font-size:.8rem;font-weight:700;cursor:pointer;transition:all .2s;font-family:inherit}
+        .ms-cam-btn:hover{border-color:var(--accent);color:var(--accent)}
+        .ms-cam-btn.active{background:rgba(159,247,0,.1);border-color:rgba(159,247,0,.35);color:var(--accent)}
+        /* Bouton ajouter source caméra dans le cadre */
+        .ms-add-source-btn{
+          position:absolute;bottom:10px;left:50%;transform:translateX(-50%);
+          display:flex;align-items:center;gap:5px;z-index:5;
+          background:rgba(0,0,0,.65);backdrop-filter:blur(8px);
+          border:1px solid rgba(255,255,255,.2);color:#fff;
+          border-radius:99px;padding:6px 14px;font-size:.75rem;font-weight:700;
+          cursor:pointer;font-family:inherit;transition:all .2s;white-space:nowrap;
+        }
+        .ms-add-source-btn:hover{background:rgba(159,247,0,.25);border-color:var(--accent);color:var(--accent)}
+        .ms-add-source-btn .material-symbols-outlined{font-size:15px}
+        /* Picker de caméras (overlay sur la preview) */
+        .ms-cam-picker{
+          position:absolute;inset:0;z-index:10;
+          background:rgba(0,0,0,.88);backdrop-filter:blur(10px);
+          display:none;flex-direction:column;padding:14px;
+          border-radius:var(--radius-sm);
+        }
+        .ms-cam-picker.open{display:flex}
+        .ms-cam-picker-header{
+          display:flex;align-items:center;justify-content:space-between;
+          color:#fff;font-weight:800;font-size:.82rem;margin-bottom:12px;
+          text-transform:uppercase;letter-spacing:.05em;
+        }
+        .ms-cam-picker-close{background:rgba(255,255,255,.1);border:none;color:#fff;cursor:pointer;border-radius:99px;width:24px;height:24px;display:flex;align-items:center;justify-content:center}
+        .ms-cam-picker-close:hover{background:var(--danger)}
+        .ms-cam-picker-list{display:flex;flex-direction:column;gap:7px;overflow-y:auto;flex:1}
+        .ms-cam-picker-item{
+          display:flex;align-items:center;gap:10px;padding:10px 12px;
+          border-radius:var(--radius-sm);background:rgba(255,255,255,.06);
+          border:1px solid rgba(255,255,255,.1);cursor:pointer;
+          font-size:.8rem;font-weight:600;color:#fff;
+          transition:all .2s;font-family:inherit;text-align:left;width:100%;
+        }
+        .ms-cam-picker-item:hover{background:rgba(159,247,0,.18);border-color:var(--accent);color:var(--accent)}
+        .ms-cam-picker-item.active{background:rgba(159,247,0,.12);border-color:var(--accent);color:var(--accent)}
+        .ms-cam-picker-item .material-symbols-outlined{font-size:18px;flex-shrink:0}
+        .ms-cam-picker-empty{color:var(--muted);font-size:.78rem;text-align:center;padding:20px 0}
+      </style>
+
+      <!-- Alerte -->
+      <div class="ms-alert" id="ms-alert"></div>
+
+      <!-- Barre de statut -->
+      <div class="ms-status-bar">
+        <div class="ms-dot" id="ms-dot"></div>
+        <div>
+          <div class="ms-status-label" id="ms-status-label">Arrêté</div>
+          <div style="font-size:.73rem;color:var(--muted)" id="ms-status-sub">Configurez vos clés RTMP et cliquez GO LIVE</div>
         </div>
-        <div style="display:flex;gap:8px">
-          <button class="btn btn-success" id="btn-native-live" onclick="SP.nativeLive.toggle()">
-            <span class="material-symbols-outlined" style="font-size:16px;font-variation-settings:'FILL' 1">mic</span>
-            Live Natif
-          </button>
-          <button class="btn btn-accent" onclick="SP.openLiveModal(null)">
-            <span class="material-symbols-outlined" style="font-size:16px;font-variation-settings:'FILL' 1">sensors</span>
-            Nouveau live
-          </button>
-        </div>
+        <div class="ms-timer" id="ms-timer">00:00:00</div>
       </div>
 
-      <!-- ── Panneau Live Natif ── -->
-      <div id="native-live-panel" style="display:none;margin-bottom:16px;border-radius:14px;border:1px solid rgba(159,247,0,.25);overflow:hidden;background:linear-gradient(145deg,#0a1a0e,#0e1c11)">
+      <!-- Pills plateformes -->
+      <div class="ms-platform-row">
+        <div class="ms-pill" id="mspill-youtube"><span class="pdot"></span>YouTube</div>
+        <div class="ms-pill" id="mspill-tiktok"><span class="pdot"></span>TikTok</div>
+        <div class="ms-pill" id="mspill-instagram"><span class="pdot"></span>Instagram</div>
+        <div class="ms-pill" id="mspill-custom"><span class="pdot"></span>Autre</div>
+      </div>
 
-        <!-- Étape 1 : configuration -->
-        <div id="nlp-setup" style="padding:20px">
-          <p style="font-weight:700;font-size:.95rem;margin-bottom:14px;display:flex;align-items:center;gap:8px">
-            <span class="material-symbols-outlined" style="font-size:18px;color:var(--accent);font-variation-settings:'FILL' 1">broadcast_on_home</span>
-            Démarrer un live natif
-          </p>
-          <div class="field" style="margin-bottom:12px">
-            <label>Titre du live</label>
-            <input id="nlp-title" type="text" placeholder="Ex: Podcast du soir, Session live…" style="background:#081008;border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:9px 12px;color:#dff0d9;font-size:.88rem;width:100%;outline:none"/>
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <button class="btn btn-success" onclick="SP.nativeLive.start('audio')">
-              <span class="material-symbols-outlined" style="font-size:16px;font-variation-settings:'FILL' 1">mic</span>
-              Audio seulement (micro)
-            </button>
-            <button class="btn btn-ghost" onclick="SP.nativeLive.start('video')">
-              <span class="material-symbols-outlined" style="font-size:16px;font-variation-settings:'FILL' 1">videocam</span>
-              Vidéo + Audio (caméra)
-            </button>
-            <button class="btn btn-danger" onclick="SP.nativeLive.hide()">Annuler</button>
-          </div>
-        </div>
+      <div class="ms-layout">
+        <!-- Colonne gauche : caméra + RTMP -->
+        <div>
 
-        <!-- Étape 2 : en cours -->
-        <div id="nlp-live" style="display:none">
-          <!-- Header statut -->
-          <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 20px;border-bottom:1px solid rgba(255,255,255,.06)">
-            <div style="display:flex;align-items:center;gap:10px">
-              <span style="width:8px;height:8px;border-radius:50%;background:#ff4455;box-shadow:0 0 8px #ff4455;animation:pulse 1.2s infinite;display:inline-block"></span>
-              <span style="font-weight:700;font-size:.9rem" id="nlp-status">Connexion…</span>
+          <!-- Sources caméra/micro -->
+          <div class="ms-card" style="margin-bottom:14px">
+            <h3>Source caméra</h3>
+            <div class="ms-preview-wrap">
+              <video id="ms-preview-video" autoplay muted playsinline></video>
+              <div class="ms-preview-off" id="ms-preview-off">
+                <span class="material-symbols-outlined">videocam_off</span>
+                <span>Caméra non activée</span>
+              </div>
+              <!-- Bouton changer source dans le cadre -->
+              <button class="ms-add-source-btn" onclick="MS.showCamPicker()">
+                <span class="material-symbols-outlined">add_a_photo</span>
+                Ajouter source caméra
+              </button>
+              <!-- Picker de sources (overlay) -->
+              <div class="ms-cam-picker" id="ms-cam-picker">
+                <div class="ms-cam-picker-header">
+                  <span><span class="material-symbols-outlined" style="font-size:15px;vertical-align:middle">video_camera_front</span> Sources disponibles</span>
+                  <button class="ms-cam-picker-close" onclick="MS.hideCamPicker()">
+                    <span class="material-symbols-outlined" style="font-size:16px">close</span>
+                  </button>
+                </div>
+                <div class="ms-cam-picker-list" id="ms-cam-picker-list">
+                  <div class="ms-cam-picker-empty">Chargement des sources…</div>
+                </div>
+              </div>
             </div>
-            <div style="display:flex;align-items:center;gap:10px">
-              <span style="font-family:monospace;font-size:1rem;font-weight:900;color:var(--accent)" id="nlp-timer">00:00</span>
-              <button class="btn btn-danger btn-sm" onclick="SP.nativeLive.stop()">
-                <span class="material-symbols-outlined" style="font-size:15px">stop_circle</span>Arrêter
+            <div style="margin-bottom:10px">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:5px">
+                <label style="font-size:.72rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em"><span class="material-symbols-outlined" style="font-size:14px;vertical-align:middle">videocam</span> Caméra</label>
+                <button onclick="MS.refreshDevices()" style="background:none;border:none;color:var(--muted);cursor:pointer;font-size:.7rem;display:flex;align-items:center;gap:3px;padding:0;font-family:inherit"><span class="material-symbols-outlined" style="font-size:13px">refresh</span>Actualiser</button>
+              </div>
+              <select id="ms-sel-camera" class="ms-dev-select" onchange="MS.changeCamera()">
+                <option value="">— Activer la caméra d'abord —</option>
+              </select>
+              <p style="font-size:.67rem;color:var(--muted);margin-top:3px">DroidCam, iVCam, OBS Virtual Camera apparaissent ici</p>
+            </div>
+            <div style="margin-bottom:12px">
+              <label style="font-size:.72rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;display:block;margin-bottom:5px"><span class="material-symbols-outlined" style="font-size:14px;vertical-align:middle">mic</span> Microphone</label>
+              <select id="ms-sel-mic" class="ms-dev-select" onchange="MS.changeMic()">
+                <option value="">— Micro par défaut —</option>
+              </select>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="ms-cam-btn" id="ms-btn-cam" onclick="MS.toggleCamera()">
+                <span class="material-symbols-outlined" style="font-size:16px" id="ms-icon-cam">videocam</span>
+                <span id="ms-lbl-cam">Activer</span>
+              </button>
+              <button class="ms-cam-btn" id="ms-btn-mic" onclick="MS.toggleMic()">
+                <span class="material-symbols-outlined" style="font-size:16px" id="ms-icon-mic">mic</span>
+                <span id="ms-lbl-mic">Micro on</span>
               </button>
             </div>
           </div>
-          <!-- Corps -->
-          <div style="padding:16px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap">
-            <!-- Aperçu vidéo (masqué en audio) -->
-            <video id="nlp-preview" autoplay muted playsinline style="display:none;width:180px;height:101px;object-fit:cover;border-radius:8px;background:#000;flex-shrink:0"></video>
-            <!-- VU meter -->
-            <div id="nlp-vu" style="display:flex;gap:2px;align-items:flex-end;height:36px;flex-shrink:0">
-              <div style="width:4px;background:var(--accent);border-radius:2px;height:4px"></div>
-              <div style="width:4px;background:var(--accent);border-radius:2px;height:4px"></div>
-              <div style="width:4px;background:var(--accent);border-radius:2px;height:4px"></div>
-              <div style="width:4px;background:var(--accent);border-radius:2px;height:4px"></div>
-              <div style="width:4px;background:var(--accent);border-radius:2px;height:4px"></div>
-              <div style="width:4px;background:var(--accent);border-radius:2px;height:4px"></div>
-              <div style="width:4px;background:var(--accent);border-radius:2px;height:4px"></div>
-              <div style="width:4px;background:var(--accent);border-radius:2px;height:4px"></div>
-              <div style="width:4px;background:var(--accent);border-radius:2px;height:4px"></div>
-              <div style="width:4px;background:var(--accent);border-radius:2px;height:4px"></div>
-              <div style="width:4px;background:var(--accent);border-radius:2px;height:4px"></div>
-              <div style="width:4px;background:var(--accent);border-radius:2px;height:4px"></div>
-              <div style="width:4px;background:var(--accent);border-radius:2px;height:4px"></div>
-              <div style="width:4px;background:var(--accent);border-radius:2px;height:4px"></div>
-              <div style="width:4px;background:var(--accent);border-radius:2px;height:4px"></div>
-              <div style="width:4px;background:var(--accent);border-radius:2px;height:4px"></div>
+
+          <div class="ms-card">
+            <h3>Clés RTMP des plateformes</h3>
+
+            <div class="ms-ffmpeg-warn" id="ms-ffmpeg-warn">
+              <span class="material-symbols-outlined" style="font-size:15px;vertical-align:-3px;margin-right:4px">warning</span>FFmpeg non installé sur ce serveur — le streaming navigateur est désactivé.
+              Utilisez OBS pointant vers les RTMP directement.
             </div>
-            <div>
-              <p style="font-size:.85rem;color:rgba(255,255,255,.6);margin-bottom:6px" id="nlp-desc">En diffusion — vos auditeurs vous entendent en direct.</p>
-              <a id="nlp-link" href="#" target="_blank" style="font-size:.78rem;color:var(--accent);font-weight:600;display:inline-flex;align-items:center;gap:4px">
-                <span class="material-symbols-outlined" style="font-size:14px">open_in_new</span>
-                Voir la page live
-              </a>
+
+            <div class="rtmp-field">
+              <label><span class="material-symbols-outlined" style="font-size:15px">title</span> Titre du stream</label>
+              <input id="ms-title" type="text" placeholder="Mon Stream" style="font-family:inherit"/>
+              <p class="hint">Affiché sur la page /live/ du site pendant le direct</p>
+            </div>
+
+            <div class="rtmp-field">
+              <label><span class="material-symbols-outlined" style="color:#ff0000;font-size:16px;font-variation-settings:'FILL' 1">smart_display</span> YouTube
+                <button class="rtmp-clear" id="ms-clear-yt" onclick="MS.clearKey('youtube_rtmp')" title="Effacer la clé enregistrée">
+                  <span class="material-symbols-outlined" style="font-size:13px">delete</span>Effacer
+                </button>
+              </label>
+              <input id="ms-yt" type="password" autocomplete="new-password" placeholder="Nouvelle clé (vide = conserver)"/>
+              <div class="rtmp-badge" id="ms-badge-yt">
+                <span class="material-symbols-outlined" style="font-size:14px">check_circle</span>Clé configurée
+              </div>
+              <p class="hint">YouTube Studio → Diffuser → Clé de stream</p>
+            </div>
+
+            <div class="rtmp-field">
+              <label><span class="material-symbols-outlined" style="color:#ff2d55;font-size:16px;font-variation-settings:'FILL' 1">music_note</span> TikTok
+                <button class="rtmp-clear" id="ms-clear-tt" onclick="MS.clearKey('tiktok_rtmp')" title="Effacer la clé enregistrée">
+                  <span class="material-symbols-outlined" style="font-size:13px">delete</span>Effacer
+                </button>
+              </label>
+              <input id="ms-tt" type="password" autocomplete="new-password" placeholder="Nouvelle clé (vide = conserver)"/>
+              <div class="rtmp-badge" id="ms-badge-tt">
+                <span class="material-symbols-outlined" style="font-size:14px">check_circle</span>Clé configurée
+              </div>
+              <p class="hint">TikTok Live Center → Paramètres stream</p>
+            </div>
+
+            <div class="rtmp-field">
+              <label><span class="material-symbols-outlined" style="color:#e1306c;font-size:16px;font-variation-settings:'FILL' 1">photo_camera</span> Instagram
+                <button class="rtmp-clear" id="ms-clear-ig" onclick="MS.clearKey('instagram_rtmp')" title="Effacer la clé enregistrée">
+                  <span class="material-symbols-outlined" style="font-size:13px">delete</span>Effacer
+                </button>
+              </label>
+              <input id="ms-ig" type="password" autocomplete="new-password" placeholder="Nouvelle clé (vide = conserver)"/>
+              <div class="rtmp-badge" id="ms-badge-ig">
+                <span class="material-symbols-outlined" style="font-size:14px">check_circle</span>Clé configurée
+              </div>
+              <p class="hint">Instagram → Profil → Live → Clé de diffusion</p>
+            </div>
+
+            <div class="rtmp-field">
+              <label><span class="material-symbols-outlined" style="font-size:15px">cast</span> Autre plateforme (RTMP)
+                <button class="rtmp-clear" id="ms-clear-cu" onclick="MS.clearKey('custom_rtmp')" title="Effacer la clé enregistrée">
+                  <span class="material-symbols-outlined" style="font-size:13px">delete</span>Effacer
+                </button>
+              </label>
+              <input id="ms-cu" type="password" autocomplete="new-password" placeholder="rtmp://serveur/app/CLÉ (vide = conserver)"/>
+              <div class="rtmp-badge" id="ms-badge-cu">
+                <span class="material-symbols-outlined" style="font-size:14px">check_circle</span>Clé configurée
+              </div>
+              <p class="hint">Twitch, Facebook Live, Kick… toute URL rtmp:// ou rtmps://</p>
+            </div>
+
+            <div class="rtmp-field">
+              <label><span class="material-symbols-outlined" style="font-size:15px">link</span> Lien public de visionnage</label>
+              <input id="ms-watch" type="url" placeholder="https://youtube.com/watch?v=… ou https://youtube.com/@chaine/live" style="font-family:inherit"/>
+              <p class="hint">Intégré sur la page /live/ du site pour que les visiteurs regardent sans le quitter</p>
+            </div>
+
+            <button class="btn btn-ghost" style="width:100%;justify-content:center;margin-top:6px" onclick="MS.saveConfig()">
+              <span class="material-symbols-outlined" style="font-size:16px">save</span>Sauvegarder la configuration
+            </button>
+          </div>
+
+          <!-- Qualité -->
+          <div class="ms-card" style="margin-top:14px">
+            <h3>Qualité du stream</h3>
+            <div class="q-grid" id="ms-quality-grid">
+              <div class="q-opt" data-q="360p">360p<br><small style="font-weight:400;opacity:.6">800 kbps</small></div>
+              <div class="q-opt" data-q="480p">480p<br><small style="font-weight:400;opacity:.6">1.5 Mbps</small></div>
+              <div class="q-opt active" data-q="720p">720p HD<br><small style="font-weight:400;opacity:.6">2.5 Mbps</small></div>
+              <div class="q-opt" data-q="1080p">1080p FHD<br><small style="font-weight:400;opacity:.6">4.5 Mbps</small></div>
             </div>
           </div>
         </div>
-      </div>
 
-      <div class="lives-grid" id="lives-grid"></div>
+        <!-- Colonne droite : actions & stats -->
+        <div>
+          <div class="ms-card">
+            <h3>Contrôle du stream</h3>
+            <button class="ms-go-btn" id="ms-go-btn" onclick="MS.goLive()">
+              <span class="material-symbols-outlined" style="font-size:20px;font-variation-settings:'FILL' 1">sensors</span>
+              GO LIVE
+            </button>
+            <button class="ms-stop-btn" id="ms-stop-btn" onclick="MS.stopLive()">
+              <span class="material-symbols-outlined" style="font-size:20px">stop_circle</span>
+              Arrêter le stream
+            </button>
+            <a href="/studio/" target="_blank" class="ms-studio-link">
+              <span class="material-symbols-outlined" style="font-size:18px;font-variation-settings:'FILL' 1">videocam</span>
+              Ouvrir le Studio (caméra navigateur)
+            </a>
+          </div>
+
+          <div class="ms-card" style="margin-top:14px">
+            <h3>Statistiques</h3>
+            <div class="ms-stat-row"><span class="ms-stat-label">Statut</span><span class="ms-stat-val" id="ms-stat-status">Arrêté</span></div>
+            <div class="ms-stat-row"><span class="ms-stat-label">Durée</span><span class="ms-stat-val" id="ms-stat-duration">—</span></div>
+            <div class="ms-stat-row"><span class="ms-stat-label">Plateformes actives</span><span class="ms-stat-val" id="ms-stat-platforms">—</span></div>
+            <div class="ms-stat-row"><span class="ms-stat-label">FFmpeg</span><span class="ms-stat-val" id="ms-stat-ffmpeg">—</span></div>
+            <div class="ms-stat-row"><span class="ms-stat-label">Qualité</span><span class="ms-stat-val" id="ms-stat-quality">720p</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════ EVENTS ════ -->
+    <div class="section" id="section-events">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px">
+        <div class="filter-bar" style="margin:0">
+          <button class="filter-chip active" id="evt-chip-all" onclick="SP.sections.events.setFilter('')">Tous</button>
+          <button class="filter-chip" id="evt-chip-upcoming" onclick="SP.sections.events.setFilter('upcoming')">À venir</button>
+          <button class="filter-chip" id="evt-chip-past" onclick="SP.sections.events.setFilter('past')">Passés</button>
+        </div>
+        <button class="btn btn-accent" onclick="SP.sections.events.openModal()">
+          <span class="material-symbols-outlined" style="font-size:16px">add</span>Nouvel événement
+        </button>
+      </div>
+      <div class="table-wrap">
+        <div class="table-head">
+          <span class="table-title" id="events-count">Événements</span>
+        </div>
+        <div id="events-body"></div>
+      </div>
+    </div>
+
+    <!-- ════ CATEGORIES ════ -->
+    <div class="section" id="section-categories">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px">
+        <p style="font-size:.82rem;color:var(--muted)">Ces catégories alimentent les filtres des pages Podcasts et Vidéos du site.</p>
+        <button class="btn btn-accent" onclick="SP.sections.categories.openModal()">
+          <span class="material-symbols-outlined" style="font-size:16px">add</span>Nouvelle catégorie
+        </button>
+      </div>
+      <div class="table-wrap">
+        <div class="table-head">
+          <span class="table-title" id="cats-count">Catégories</span>
+        </div>
+        <div id="cats-body"></div>
+      </div>
     </div>
 
     <!-- ════ COMMENTS ════ -->
@@ -628,14 +1018,12 @@ tr:hover td{background:rgba(255,255,255,.02)}
       <div class="table-wrap"><div id="messages-body"></div></div>
     </div>
 
-    <!-- ════ SUBSCRIBERS ════ -->
+    <!-- ════ ABONNÉS ════ -->
     <div class="section" id="section-subscribers">
       <div class="table-wrap">
         <div class="table-head">
-          <span class="table-title" id="sub-count">Abonnés</span>
-          <button class="btn btn-ghost btn-sm" onclick="SP.sections.subscribers.exportCsv()">
-            <span class="material-symbols-outlined" style="font-size:15px">download</span>Exporter CSV
-          </button>
+          <span class="table-title" id="subscribers-count">Abonnés</span>
+          <div class="search-box"><span class="material-symbols-outlined">search</span><input id="subscriber-search" placeholder="Rechercher…" oninput="SP.sections.subscribers.search(this.value)"/></div>
         </div>
         <div id="subscribers-body"></div>
       </div>
@@ -687,11 +1075,28 @@ tr:hover td{background:rgba(255,255,255,.02)}
         </div>
       </div>
 
-      <!-- Podcast: audio URL -->
+      <!-- Podcast: audio URL ou import fichier -->
       <div id="ep-audio-section">
-        <div class="field">
-          <label>URL Audio (SoundCloud, Podbean, etc.)</label>
-          <input id="ep-audio" type="url" placeholder="https://soundcloud.com/…"/>
+        <div class="seg" id="audio-source-seg" style="margin-bottom:12px">
+          <button class="seg-btn active" data-asrc="url">URL (SoundCloud…)</button>
+          <button class="seg-btn" data-asrc="file">Importer un fichier</button>
+        </div>
+        <div id="ep-audio-url-source">
+          <div class="field">
+            <label>URL Audio (SoundCloud, Podbean, etc.)</label>
+            <input id="ep-audio" type="url" placeholder="https://soundcloud.com/…"/>
+          </div>
+        </div>
+        <div id="ep-audio-file-source" style="display:none">
+          <div class="field">
+            <label>Fichier audio (depuis votre appareil / galerie)</label>
+            <div class="upload-zone" id="ep-audio-upload-zone" onclick="document.getElementById('ep-audio-file-input').click()">
+              <span class="material-symbols-outlined">library_music</span>
+              <p>Cliquez ou glissez un fichier ici<br><strong>MP3, M4A, WAV, AAC, OGG</strong> — aucune limite de taille</p>
+              <p id="ep-audio-file-name" style="color:var(--accent);margin-top:6px;display:none"></p>
+            </div>
+            <input type="file" id="ep-audio-file-input" accept="audio/*" style="display:none" onchange="SP.onFileSelect(this)"/>
+          </div>
         </div>
       </div>
 
@@ -713,18 +1118,20 @@ tr:hover td{background:rgba(255,255,255,.02)}
             <label>Fichier vidéo (upload vers le serveur)</label>
             <div class="upload-zone" id="ep-upload-zone" onclick="document.getElementById('ep-file-input').click()">
               <span class="material-symbols-outlined">cloud_upload</span>
-              <p>Cliquez ou glissez un fichier ici<br><strong>MP4, WebM, MKV, AVI, MOV…</strong> — Aucune limite de taille</p>
+              <p>Cliquez ou glissez un fichier ici<br><strong>MP4, WebM, MKV</strong> — aucune limite de taille</p>
               <p id="ep-file-name" style="color:var(--accent);margin-top:6px;display:none"></p>
             </div>
             <input type="file" id="ep-file-input" accept="video/*,audio/*" style="display:none" onchange="SP.onFileSelect(this)"/>
           </div>
-          <div id="ep-upload-progress" style="display:none">
-            <div style="background:rgba(255,255,255,.1);border-radius:99px;height:6px;overflow:hidden;margin-bottom:8px">
-              <div id="ep-upload-bar" style="height:100%;background:var(--accent);border-radius:99px;width:0%;transition:width .2s"></div>
-            </div>
-            <p style="font-size:.78rem;color:var(--muted)" id="ep-upload-label">Upload…</p>
-          </div>
         </div>
+      </div>
+
+      <!-- Barre de progression d'upload (partagée podcast/vidéo) -->
+      <div id="ep-upload-progress" style="display:none">
+        <div style="background:rgba(255,255,255,.1);border-radius:99px;height:6px;overflow:hidden;margin-bottom:8px">
+          <div id="ep-upload-bar" style="height:100%;background:var(--accent);border-radius:99px;width:0%;transition:width .2s"></div>
+        </div>
+        <p style="font-size:.78rem;color:var(--muted)" id="ep-upload-label">Upload…</p>
       </div>
 
       <div class="field">
@@ -737,6 +1144,131 @@ tr:hover td{background:rgba(255,255,255,.02)}
     <div class="modal-footer">
       <button class="btn btn-ghost" onclick="SP.closeModal('modal-episode')">Annuler</button>
       <button class="btn btn-accent" id="ep-save-btn" onclick="SP.saveEpisode()">
+        <span class="material-symbols-outlined" style="font-size:16px;font-variation-settings:'FILL' 1">save</span>
+        Enregistrer
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ MODAL CATEGORY ═══════ -->
+<div class="modal-overlay" id="modal-category">
+  <div class="modal-box modal-sm">
+    <div class="modal-header">
+      <h2 id="cat-modal-title">Nouvelle catégorie</h2>
+      <button class="modal-close" onclick="SP.closeModal('modal-category')"><span class="material-symbols-outlined">close</span></button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="cat-id"/>
+      <div class="field">
+        <label>Nom *</label>
+        <input id="cat-name" placeholder="Enseignement, Worship…"/>
+      </div>
+      <div class="field">
+        <label>Visible sur</label>
+        <select id="cat-type">
+          <option value="podcast">Page Podcasts</option>
+          <option value="video">Page Vidéos</option>
+        </select>
+        <p class="field-hint">Les catégories podcasts et vidéos sont séparées : chacune n'apparaît que sur sa page.</p>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>Couleur</label>
+          <input id="cat-color" type="color" value="#00261b" style="height:40px;padding:4px;cursor:pointer"/>
+        </div>
+        <div class="field">
+          <label>Icône (Material Symbols)</label>
+          <input id="cat-icon" placeholder="church, mic, music_note…"/>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="SP.closeModal('modal-category')">Annuler</button>
+      <button class="btn btn-accent" onclick="SP.sections.categories.save()">
+        <span class="material-symbols-outlined" style="font-size:16px;font-variation-settings:'FILL' 1">save</span>
+        Enregistrer
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ MODAL EVENT ═══════ -->
+<div class="modal-overlay" id="modal-event">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h2 id="event-modal-title">Nouvel événement</h2>
+      <button class="modal-close" onclick="SP.closeModal('modal-event')"><span class="material-symbols-outlined">close</span></button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="evt-id"/>
+      <div class="field">
+        <label>Titre *</label>
+        <input id="evt-title" placeholder="Conférence de prière, culte spécial…"/>
+      </div>
+      <div class="field">
+        <label>Description *</label>
+        <textarea id="evt-desc" placeholder="Décrivez l'événement…" rows="3"></textarea>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>Type</label>
+          <select id="evt-type">
+            <option value="culte">Culte</option>
+            <option value="priere">Prière</option>
+            <option value="conference">Conférence</option>
+            <option value="ceremonie">Cérémonie</option>
+            <option value="don">Don</option>
+            <option value="autre" selected>Autre</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Lieu</label>
+          <input id="evt-location" placeholder="Abidjan, Église…"/>
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>Date et heure *</label>
+          <input id="evt-date" type="datetime-local"/>
+        </div>
+        <div class="field">
+          <label>Fin (optionnel)</label>
+          <input id="evt-end" type="datetime-local"/>
+        </div>
+      </div>
+      <div class="field">
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;text-transform:none;letter-spacing:0">
+          <input type="checkbox" id="evt-online" style="width:16px;height:16px;accent-color:var(--accent)" onchange="document.getElementById('evt-online-url-field').style.display = this.checked ? '' : 'none'"/>
+          Événement en ligne
+        </label>
+      </div>
+      <div class="field" id="evt-online-url-field" style="display:none">
+        <label>Lien de participation en ligne</label>
+        <input id="evt-online-url" type="url" placeholder="https://zoom.us/… ou lien YouTube"/>
+      </div>
+      <div class="field">
+        <label>Lien d'inscription (optionnel)</label>
+        <input id="evt-reg-url" type="url" placeholder="https://…"/>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer;text-transform:none;letter-spacing:0">
+            <input type="checkbox" id="evt-published" checked style="width:16px;height:16px;accent-color:var(--accent)"/>
+            Publié sur le site
+          </label>
+        </div>
+        <div class="field">
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer;text-transform:none;letter-spacing:0">
+            <input type="checkbox" id="evt-featured" style="width:16px;height:16px;accent-color:var(--accent)"/>
+            À la une
+          </label>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="SP.closeModal('modal-event')">Annuler</button>
+      <button class="btn btn-accent" id="evt-save-btn" onclick="SP.sections.events.save()">
         <span class="material-symbols-outlined" style="font-size:16px;font-variation-settings:'FILL' 1">save</span>
         Enregistrer
       </button>
@@ -776,7 +1308,7 @@ tr:hover td{background:rgba(255,255,255,.02)}
           <label>Statut</label>
           <select id="live-status">
             <option value="scheduled">Programmé</option>
-            <option value="live">🔴 EN DIRECT</option>
+            <option value="live">EN DIRECT</option>
             <option value="ended">Terminé</option>
           </select>
         </div>
@@ -846,6 +1378,33 @@ tr:hover td{background:rgba(255,255,255,.02)}
 /* ═══════════════════════════════════════════════════════
    SafePlace Studio — Main App
 ════════════════════════════════════════════════════════ */
+
+/* Ajoute/retire un bandeau « fais glisser » au-dessus de chaque tableau qui
+   dépasse la largeur de son conteneur (mobile) — se recalcule tout seul via
+   MutationObserver à chaque chargement/filtrage de tableau, sans avoir à
+   modifier chacun des générateurs de tableau (podcasts, vidéos, événements,
+   catégories, commentaires…). */
+function initScrollHints() {
+  const bodies = document.querySelectorAll('.table-wrap > div[id$="-body"]');
+  const check = (el) => {
+    const scrollable = el.scrollWidth > el.clientWidth + 4 && window.innerWidth <= 768;
+    const existing = el.previousElementSibling;
+    const hasHint = existing && existing.classList && existing.classList.contains('scroll-hint');
+    if (scrollable && !hasHint) {
+      const hint = document.createElement('div');
+      hint.className = 'scroll-hint';
+      hint.innerHTML = '<span class="material-symbols-outlined">swipe</span> Fais glisser le tableau pour voir toutes les colonnes';
+      el.parentElement.insertBefore(hint, el);
+    } else if (!scrollable && hasHint) {
+      existing.remove();
+    }
+  };
+  bodies.forEach(check);
+  const recheck = () => bodies.forEach(check);
+  new MutationObserver(recheck).observe(document.getElementById('content'), { childList: true, subtree: true });
+  window.addEventListener('resize', recheck);
+}
+
 const SP = {
 
   /* ── Config ── */
@@ -920,14 +1479,6 @@ const SP = {
         if (this.closest('#section-videos'))  SP.sections.videos.setFilter(this.dataset.filter);
       });
     });
-    /* Live filter seg */
-    document.querySelectorAll('#live-filter .seg-btn').forEach(el => {
-      el.addEventListener('click', function() {
-        document.querySelectorAll('#live-filter .seg-btn').forEach(b=>b.classList.remove('active'));
-        this.classList.add('active');
-        SP.sections.lives.setFilter(this.dataset.filter);
-      });
-    });
     /* Color swatches */
     const colors = ['#00261b','#416900','#1a4a6e','#6b1a1a','#2d1a6b','#1a6b4a','#5c3317','#1a5c5c'];
     const cr = document.getElementById('color-row');
@@ -949,19 +1500,47 @@ const SP = {
       });
     });
 
-    /* Upload zone drag/drop */
-    const zone = document.getElementById('ep-upload-zone');
-    zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('dragover'); });
-    zone.addEventListener('dragleave', () => zone.classList.remove('dragover'));
-    zone.addEventListener('drop', e => {
-      e.preventDefault(); zone.classList.remove('dragover');
-      const f = e.dataTransfer.files[0];
-      if (f) SP.onFileSelect({ files: [f] });
+    /* Audio source toggle (podcast : URL ou import fichier) */
+    document.querySelectorAll('#audio-source-seg .seg-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('#audio-source-seg .seg-btn').forEach(b=>b.classList.remove('active'));
+        this.classList.add('active');
+        document.getElementById('ep-audio-url-source').style.display  = this.dataset.asrc==='url'  ? '' : 'none';
+        document.getElementById('ep-audio-file-source').style.display = this.dataset.asrc==='file' ? '' : 'none';
+      });
     });
+
+    /* Upload zones drag/drop (vidéo + audio) */
+    ['ep-upload-zone','ep-audio-upload-zone'].forEach(id => {
+      const zone = document.getElementById(id);
+      if (!zone) return;
+      zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('dragover'); });
+      zone.addEventListener('dragleave', () => zone.classList.remove('dragover'));
+      zone.addEventListener('drop', e => {
+        e.preventDefault(); zone.classList.remove('dragover');
+        const f = e.dataTransfer.files[0];
+        if (f) SP.onFileSelect({ files: [f] });
+      });
+    });
+
+    /* Indice « glisser » sur les tableaux trop larges pour l'écran (mobile) :
+       plusieurs tableaux (podcasts, vidéos, événements, catégories, commentaires)
+       ont plus de colonnes que ne le permet un écran de téléphone. Le défilement
+       horizontal fonctionne déjà (overflow-x:auto), mais rien ne le signalait :
+       les colonnes Statut/Actions semblaient simplement avoir disparu. */
+    initScrollHints();
 
     /* Responsive sidebar toggle */
     const sbToggle = document.getElementById('sb-toggle');
-    if (window.innerWidth <= 768) sbToggle.style.display = '';
+    const syncSbToggle = () => {
+      sbToggle.style.display = window.innerWidth <= 768 ? '' : 'none';
+      if (window.innerWidth > 768) {
+        document.getElementById('sidebar').classList.remove('open');
+        document.getElementById('sidebar-backdrop').classList.remove('open');
+      }
+    };
+    syncSbToggle();
+    window.addEventListener('resize', syncSbToggle);
 
     SP.loadCategories();
     SP.show('overview');
@@ -976,9 +1555,15 @@ const SP = {
     const opts = { method, headers };
     if (body) opts.body = isFormData ? body : JSON.stringify(body);
     const res = await fetch(SP.cfg.base + '/api/v1' + path, opts);
+    /* Clé API refusée → retour à l'écran de connexion */
+    if (res.status === 401 || res.status === 403) {
+      SP.logout();
+      SP.showLoginError('Clé API invalide ou expirée — reconnectez-vous avec la clé DASHBOARD_API_KEY actuelle du serveur.');
+      throw new Error('Clé API refusée (HTTP ' + res.status + ')');
+    }
     const ct = res.headers.get('Content-Type') || '';
     const data = ct.includes('json') ? await res.json() : await res.text();
-    if (!res.ok) throw new Error((data && data.error) || `HTTP ${res.status}`);
+    if (!res.ok) throw new Error((data && data.error) || (data && data.detail) || `HTTP ${res.status}`);
     return data;
   },
   get:    (p)    => SP.req('GET',    p),
@@ -997,7 +1582,8 @@ const SP = {
     document.querySelectorAll('.sb-item[data-section]').forEach(el=>el.classList.toggle('active', el.dataset.section===section));
     const titles = {
       overview:'Vue d\'ensemble', analytics:'Analytiques',
-      podcasts:'Podcasts', videos:'Vidéos', lives:'Lives',
+      podcasts:'Podcasts', videos:'Vidéos', lives:'Multistream',
+      events:'Événements', categories:'Catégories',
       comments:'Commentaires', messages:'Messages', subscribers:'Abonnés'
     };
     document.getElementById('page-title').textContent = titles[section] || section;
@@ -1006,13 +1592,16 @@ const SP = {
       analytics: () => SP.sections.analytics.load(),
       podcasts: () => SP.sections.podcasts.load(),
       videos: () => SP.sections.videos.load(),
-      lives: () => SP.sections.lives.load(),
+      lives: () => MS.load(),
+      events: () => SP.sections.events.load(),
+      categories: () => SP.sections.categories.load(),
       comments: () => SP.sections.comments.load(),
       messages: () => SP.sections.messages.load(),
       subscribers: () => SP.sections.subscribers.load(),
     };
     if (loaders[section]) loaders[section]();
     document.getElementById('sidebar').classList.remove('open');
+    document.getElementById('sidebar-backdrop').classList.remove('open');
   },
 
   refresh() {
@@ -1078,8 +1667,18 @@ const SP = {
     document.getElementById('ep-audio').value    = ep ? (ep.audio_url||'') : '';
     document.getElementById('ep-video').value    = ep ? (ep.video_url||'') : '';
     document.getElementById('ep-published').checked = ep ? ep.is_published : true;
-    if (ep && ep.category_id) document.getElementById('ep-cat').value = ep.category_id;
-    else document.getElementById('ep-cat').value = '';
+    /* Catégories : strictement celles du type (podcast et vidéo disjoints) */
+    const catSel = document.getElementById('ep-cat');
+    catSel.innerHTML = '<option value="">— Aucune —</option>';
+    (SP.state.categories || [])
+      .filter(c => c.for_type === t)
+      .forEach(c => {
+        const o = document.createElement('option');
+        o.value = c.id; o.textContent = c.name;
+        catSel.appendChild(o);
+      });
+    if (ep && ep.category_id) catSel.value = ep.category_id;
+    else catSel.value = '';
 
     /* Color */
     const color = ep ? (ep.cover_color||'#00261b') : '#00261b';
@@ -1092,6 +1691,9 @@ const SP = {
     /* Reset upload UI */
     document.getElementById('ep-upload-progress').style.display='none';
     document.getElementById('ep-file-name').style.display='none';
+    document.getElementById('ep-audio-file-name').style.display='none';
+    document.getElementById('ep-file-input').value='';
+    document.getElementById('ep-audio-file-input').value='';
     SP._pendingFile = null;
 
     SP.openModal('modal-episode');
@@ -1102,9 +1704,12 @@ const SP = {
     const file = input.files ? input.files[0] : input;
     if (!file) return;
     SP._pendingFile = file;
-    const nameEl = document.getElementById('ep-file-name');
-    nameEl.textContent = file.name + ' (' + (file.size/1024/1024).toFixed(1) + ' MB)';
-    nameEl.style.display = 'block';
+    ['ep-file-name','ep-audio-file-name'].forEach(id => {
+      const nameEl = document.getElementById(id);
+      if (!nameEl) return;
+      nameEl.textContent = file.name + ' (' + (file.size/1024/1024).toFixed(1) + ' MB)';
+      nameEl.style.display = 'block';
+    });
   },
 
   async saveEpisode() {
@@ -1159,117 +1764,45 @@ const SP = {
     }
   },
 
+  /* Upload sans limite de taille : les fichiers sont découpés en morceaux
+     de 8 Mo envoyés un par un (compatible avec les limites nginx/serveur). */
   async uploadFile(epId, file) {
-    const CHUNK = 5 * 1024 * 1024; // 5 MB par chunk — fonctionne pour tous les fichiers
-    const totalChunks = Math.ceil(file.size / CHUNK);
-    const uploadId    = `${epId}_${Date.now()}`;
     const bar  = document.getElementById('ep-upload-bar');
     const prog = document.getElementById('ep-upload-progress');
     const lbl  = document.getElementById('ep-upload-label');
     prog.style.display = '';
-    lbl.textContent = 'Préparation…';
-
-    const sizeMB = (file.size / 1024 / 1024).toFixed(1);
-
-    for (let i = 0; i < totalChunks; i++) {
-      const start = i * CHUNK;
-      const blob  = file.slice(start, start + CHUNK);
-      const fd    = new FormData();
-      fd.append('chunk',        blob);
-      fd.append('chunk_index',  i);
-      fd.append('total_chunks', totalChunks);
-      fd.append('filename',     file.name);
-      fd.append('upload_id',    uploadId);
-
-      await new Promise((resolve, reject) => {
-        const xhr = new XMLHttpRequest();
-        xhr.open('POST', `${SP.cfg.base}/api/v1/episodes/${epId}/upload-chunk/`);
-        xhr.setRequestHeader('X-API-KEY', SP.cfg.key);
-
-        xhr.upload.onprogress = e => {
-          const chunkPct   = e.total ? e.loaded / e.total : 1;
-          const globalPct  = Math.round(((i + chunkPct) / totalChunks) * 100);
-          bar.style.width  = globalPct + '%';
-          const sent = ((start + e.loaded) / 1024 / 1024).toFixed(1);
-          lbl.textContent  = `Envoi ${sent} Mo / ${sizeMB} Mo (${globalPct}%)`;
-        };
-
-        xhr.onload = () => {
-          if (xhr.status < 300) {
-            const data = JSON.parse(xhr.responseText);
-            if (data.error === 'chunks_missing') {
-              reject(new Error(`Chunks manquants : ${data.missing.join(', ')}`));
-            } else {
-              resolve(data);
-            }
-          } else {
-            reject(new Error(`Chunk ${i} échoué (HTTP ${xhr.status})`));
-          }
-        };
-        xhr.onerror = () => reject(new Error('Erreur réseau chunk ' + i));
-        xhr.send(fd);
-      });
-
-      // Dernière itération : assembler côté serveur
-      if (i === totalChunks - 1) {
-        lbl.textContent = 'Assemblage du fichier…';
-        bar.style.width = '100%';
+    const CHUNK = 8 * 1024 * 1024;
+    const total = Math.max(1, Math.ceil(file.size / CHUNK));
+    const uploadId = epId + '_' + Date.now();
+    for (let i = 0; i < total; i++) {
+      const fd = new FormData();
+      fd.append('chunk', file.slice(i * CHUNK, (i + 1) * CHUNK));
+      fd.append('chunk_index', i);
+      fd.append('total_chunks', total);
+      fd.append('filename', file.name);
+      fd.append('upload_id', uploadId);
+      let ok = false, lastErr = null;
+      for (let attempt = 0; attempt < 3 && !ok; attempt++) {
+        try {
+          const res = await fetch(`${SP.cfg.base}/api/v1/episodes/${epId}/upload-chunk/`, {
+            method: 'POST', headers: { 'X-API-KEY': SP.cfg.key }, body: fd,
+          });
+          const d = await res.json().catch(() => ({}));
+          if (!res.ok) throw new Error(d.error || ('HTTP ' + res.status));
+          ok = true;
+          if (d.done) { lbl.textContent = 'Upload terminé.'; bar.style.width = '100%'; return d; }
+        } catch (e) {
+          lastErr = e;
+          await new Promise(r => setTimeout(r, 1200)); // pause avant nouvelle tentative
+        }
       }
+      if (!ok) throw new Error('Upload échoué (morceau ' + (i + 1) + '/' + total + ') : ' + (lastErr ? lastErr.message : ''));
+      const pct = Math.round(((i + 1) / total) * 100);
+      bar.style.width = pct + '%';
+      lbl.textContent = `Upload… ${pct}% (${i + 1}/${total})`;
     }
-
-    lbl.textContent = '✓ Upload terminé !';
-    setTimeout(() => { prog.style.display = 'none'; bar.style.width = '0%'; }, 2500);
   },
 
-  /* ══════════════════════════════
-     LIVE MODAL
-  ══════════════════════════════ */
-  openLiveModal(live) {
-    document.getElementById('live-modal-title').textContent = live ? 'Modifier le live' : 'Nouveau live';
-    document.getElementById('live-id').value    = live ? live.id   : '';
-    document.getElementById('live-title').value = live ? live.title : '';
-    document.getElementById('live-desc').value  = live ? (live.description||'') : '';
-    document.getElementById('live-url').value   = live ? (live.stream_url||'') : '';
-    document.getElementById('live-embed').value = live ? (live.embed_url||'') : '';
-    document.getElementById('live-platform').value = live ? live.platform : 'youtube';
-    document.getElementById('live-status').value   = live ? live.status   : 'scheduled';
-    SP.openModal('modal-live');
-  },
-
-  async saveLive() {
-    const id    = document.getElementById('live-id').value;
-    const title = document.getElementById('live-title').value.trim();
-    if (!title) { SP.toast('Titre obligatoire.', 'error'); return; }
-    const payload = {
-      title, description: document.getElementById('live-desc').value.trim(),
-      platform: document.getElementById('live-platform').value,
-      stream_url: document.getElementById('live-url').value.trim(),
-      embed_url: document.getElementById('live-embed').value.trim(),
-      status: document.getElementById('live-status').value,
-    };
-    try {
-      if (id) await SP.put(`/livestreams/${id}/update/`, payload);
-      else    await SP.post('/livestreams/create/', payload);
-      SP.toast(id ? 'Live mis à jour !' : 'Live créé !');
-      SP.closeModal('modal-live');
-      SP.sections.lives.load();
-    } catch(e) { SP.toast('Erreur : ' + e.message, 'error'); }
-  },
-
-  async deleteLive(id, title) {
-    SP.confirm('Supprimer le live', `Supprimer "${title}" ? Cette action est irréversible.`, async () => {
-      try { await SP.del(`/livestreams/${id}/delete/`); SP.toast('Live supprimé.'); SP.sections.lives.load(); }
-      catch(e) { SP.toast('Erreur : ' + e.message, 'error'); }
-    });
-  },
-
-  async updateLiveStatus(id, newStatus) {
-    try {
-      await SP.put(`/livestreams/${id}/update/`, { status: newStatus });
-      SP.toast(newStatus === 'live' ? '🔴 Live lancé sur le site !' : 'Statut mis à jour.');
-      SP.sections.lives.load();
-    } catch(e) { SP.toast('Erreur : ' + e.message, 'error'); }
-  },
 
   /* ══════════════════════════════
      SECTIONS
@@ -1296,14 +1829,19 @@ const SP = {
       renderStats(s) {
         if (!s) return;
         const grid = document.getElementById('stats-grid');
+        /* Vue complète du site — chaque tuile mène à sa section */
         const items = [
-          { label:'Épisodes', val: s.total_episodes, icon:'library_music', bg:'rgba(159,247,0,.12)', color:'var(--accent)', sub: `${s.total_episodes} au total` },
-          { label:'Abonnés', val: s.total_subscribers, icon:'group', bg:'rgba(56,189,248,.12)', color:'var(--info)' },
-          { label:'Messages', val: s.total_messages, icon:'mail', bg:'rgba(245,158,11,.12)', color:'var(--warn)', sub: `${s.unread_messages} non lus` },
-          { label:'Lives actifs', val: s.active_lives, icon:'sensors', bg:'rgba(255,68,85,.12)', color:'var(--danger)' },
+          { label:'Podcasts', val: s.total_podcasts, icon:'headphones', bg:'rgba(159,247,0,.12)', color:'var(--accent)', go:'podcasts' },
+          { label:'Vidéos', val: s.total_videos, icon:'smart_display', bg:'rgba(56,189,248,.12)', color:'var(--info)', go:'videos' },
+          { label:'Vues totales', val: s.total_views, icon:'visibility', bg:'rgba(159,247,0,.12)', color:'var(--accent)', go:'analytics' },
+          { label:'Lives actifs', val: s.active_lives, icon:'sensors', bg:'rgba(255,68,85,.12)', color:'var(--danger)', go:'lives' },
+          { label:'Événements à venir', val: s.upcoming_events, icon:'event', bg:'rgba(245,158,11,.12)', color:'var(--warn)', sub: `${s.total_events ?? 0} au total`, go:'events' },
+          { label:'Commentaires', val: s.total_comments, icon:'comment', bg:'rgba(56,189,248,.12)', color:'var(--info)', sub: s.pending_comments ? `${s.pending_comments} en attente` : 'tous approuvés', go:'comments' },
+          { label:'Messages', val: s.total_messages, icon:'mail', bg:'rgba(245,158,11,.12)', color:'var(--warn)', sub: `${s.unread_messages} non lus`, go:'messages' },
+          { label:'Catégories', val: s.total_categories, icon:'category', bg:'rgba(159,247,0,.12)', color:'var(--accent)', sub: s.draft_episodes ? `${s.draft_episodes} brouillon(s)` : '', go:'categories' },
         ];
         grid.innerHTML = items.map(i=>`
-          <div class="stat-card">
+          <div class="stat-card" onclick="SP.show('${i.go}')" style="cursor:pointer" title="Ouvrir ${i.label}">
             <div class="stat-icon" style="background:${i.bg}">
               <span class="material-symbols-outlined" style="color:${i.color};font-size:20px;font-variation-settings:'FILL' 1">${i.icon}</span>
             </div>
@@ -1346,8 +1884,7 @@ const SP = {
           document.getElementById('analytics-stats').innerHTML = [
             { label:'Vues totales', val: d.total_views, icon:'visibility', color:'var(--accent)' },
             { label:'Épisodes', val: d.total_episodes, icon:'library_music', color:'var(--info)' },
-            { label:'Abonnés', val: d.total_subscribers, icon:'group', color:'var(--warn)' },
-            { label:'Messages', val: d.total_messages, icon:'mail', color:'var(--muted)' },
+            { label:'Messages', val: d.total_messages, icon:'mail', color:'var(--warn)' },
           ].map(i=>`<div class="stat-card"><div class="stat-icon" style="background:rgba(255,255,255,.06)">
             <span class="material-symbols-outlined" style="color:${i.color};font-size:20px;font-variation-settings:'FILL' 1">${i.icon}</span></div>
             <div class="stat-val" style="color:${i.color}">${i.val??'—'}</div><div class="stat-label">${i.label}</div></div>`).join('');
@@ -1370,6 +1907,226 @@ const SP = {
             : '<div class="empty"><span class="material-symbols-outlined">category</span><p>Pas de catégories</p></div>';
         } catch(e) { SP.toast('Erreur analytiques: ' + e.message, 'error'); }
       }
+    },
+
+    /* ── CATEGORIES ── */
+    categories: {
+      TYPE_LABELS: { podcast: 'Podcasts', video: 'Vidéos', all: 'Les deux (à reclasser)' },
+      TYPE_BADGES: { podcast: 'badge-gray', video: 'badge-blue', all: 'badge-yellow' },
+
+      async load() {
+        document.getElementById('cats-body').innerHTML = '<div class="loading"><span class="material-symbols-outlined spin">progress_activity</span> Chargement…</div>';
+        try {
+          const d = await SP.get('/categories/');
+          SP.state.categories = d.categories || [];
+          SP.sections.categories.render();
+        } catch(e) { SP.toast('Erreur catégories: ' + e.message, 'error'); }
+      },
+
+      render() {
+        const list = SP.state.categories || [];
+        const self = SP.sections.categories;
+        document.getElementById('cats-count').textContent = `Catégories (${list.length})`;
+        const el = document.getElementById('cats-body');
+        if (!list.length) {
+          el.innerHTML = '<div class="empty"><span class="material-symbols-outlined">category</span><p>Aucune catégorie. Créez-en pour organiser podcasts et vidéos.</p></div>';
+          return;
+        }
+        el.innerHTML = `<table><thead><tr><th>Catégorie</th><th>Visible sur</th><th>Couleur</th><th></th></tr></thead><tbody>
+          ${list.map(c => `<tr>
+            <td>
+              <span class="material-symbols-outlined" style="font-size:17px;vertical-align:-3px;margin-right:8px;color:${c.color}">${c.icon || 'category'}</span>
+              <strong>${c.name}</strong>
+            </td>
+            <td><span class="badge ${self.TYPE_BADGES[c.for_type] || 'badge-gray'}">${self.TYPE_LABELS[c.for_type] || c.for_type}</span></td>
+            <td><span style="display:inline-block;width:18px;height:18px;border-radius:5px;background:${c.color};vertical-align:middle;border:1px solid rgba(255,255,255,.15)"></span> <span style="font-size:.75rem;color:var(--muted);font-family:monospace">${c.color}</span></td>
+            <td class="td-actions">
+              <button class="btn btn-ghost btn-icon" title="Modifier" onclick="SP.sections.categories.openModal(${c.id})"><span class="material-symbols-outlined" style="font-size:16px">edit</span></button>
+              <button class="btn btn-danger btn-icon" title="Supprimer" onclick="SP.sections.categories.remove(${c.id})"><span class="material-symbols-outlined" style="font-size:16px">delete</span></button>
+            </td>
+          </tr>`).join('')}
+        </tbody></table>`;
+      },
+
+      openModal(id) {
+        const c = id ? (SP.state.categories || []).find(x => x.id === id) : null;
+        document.getElementById('cat-modal-title').textContent = c ? 'Modifier la catégorie' : 'Nouvelle catégorie';
+        document.getElementById('cat-id').value    = c ? c.id : '';
+        document.getElementById('cat-name').value  = c ? c.name : '';
+        document.getElementById('cat-type').value  = c ? c.for_type : 'podcast';
+        document.getElementById('cat-color').value = c ? c.color : '#00261b';
+        document.getElementById('cat-icon').value  = c ? (c.icon || '') : '';
+        SP.openModal('modal-category');
+      },
+
+      async save() {
+        const id   = document.getElementById('cat-id').value;
+        const name = document.getElementById('cat-name').value.trim();
+        if (!name) { SP.toast('Le nom est obligatoire.', 'error'); return; }
+        const body = {
+          name,
+          for_type: document.getElementById('cat-type').value,
+          color:    document.getElementById('cat-color').value,
+          icon:     document.getElementById('cat-icon').value.trim() || 'category',
+        };
+        try {
+          if (id) { await SP.put(`/categories/${id}/update/`, body); }
+          else    { await SP.post('/categories/create/', body); }
+          SP.closeModal('modal-category');
+          SP.toast(id ? 'Catégorie mise à jour !' : 'Catégorie créée — visible sur le site.');
+          SP.sections.categories.load();
+        } catch(e) { SP.toast('Erreur : ' + e.message, 'error'); }
+      },
+
+      remove(id) {
+        const c = (SP.state.categories || []).find(x => x.id === id);
+        SP.confirm('Supprimer la catégorie',
+                   `« ${c ? c.name : id} » sera supprimée. Les épisodes qui l'utilisent deviendront « sans catégorie » (ils restent en ligne).`,
+                   async () => {
+          try {
+            await SP.del(`/categories/${id}/delete/`);
+            SP.toast('Catégorie supprimée.');
+            SP.sections.categories.load();
+          } catch(err) { SP.toast('Erreur : ' + err.message, 'error'); }
+        });
+      },
+    },
+
+    /* ── EVENTS ── */
+    events: {
+      _list: [],
+      _filter: '',
+      TYPE_LABELS: { don:'Don', ceremonie:'Cérémonie', conference:'Conférence', priere:'Prière', culte:'Culte', autre:'Autre' },
+      TYPE_COLORS: { don:'#9ff700', ceremonie:'#F0B429', conference:'#38bdf8', priere:'#c084fc', culte:'#ff4455', autre:'#79a894' },
+
+      setFilter(f) {
+        SP.sections.events._filter = f;
+        document.getElementById('evt-chip-all').classList.toggle('active', f === '');
+        document.getElementById('evt-chip-upcoming').classList.toggle('active', f === 'upcoming');
+        document.getElementById('evt-chip-past').classList.toggle('active', f === 'past');
+        SP.sections.events.render();
+      },
+
+      async load() {
+        document.getElementById('events-body').innerHTML = '<div class="loading"><span class="material-symbols-outlined spin">progress_activity</span> Chargement…</div>';
+        try {
+          const d = await SP.get('/events/');
+          SP.sections.events._list = d.events || [];
+          SP.sections.events.render();
+        } catch(e) { SP.toast('Erreur événements: ' + e.message, 'error'); }
+      },
+
+      render() {
+        const self = SP.sections.events;
+        let list = self._list;
+        if (self._filter === 'upcoming') list = list.filter(e => e.status !== 'past');
+        if (self._filter === 'past')     list = list.filter(e => e.status === 'past');
+        document.getElementById('events-count').textContent = `Événements (${list.length})`;
+        const el = document.getElementById('events-body');
+        if (!list.length) {
+          el.innerHTML = '<div class="empty"><span class="material-symbols-outlined">event</span><p>Aucun événement. Cliquez « Nouvel événement » pour en créer un.</p></div>';
+          return;
+        }
+        const fmtDate = iso => {
+          if (!iso) return '—';
+          const d = new Date(iso);
+          return d.toLocaleDateString('fr-FR', { day:'2-digit', month:'short', year:'numeric' }) + ' ' +
+                 d.toLocaleTimeString('fr-FR', { hour:'2-digit', minute:'2-digit' });
+        };
+        const statusBadge = s => s === 'past' ? '<span class="badge badge-gray">Passé</span>'
+          : s === 'today' ? '<span class="badge badge-yellow">Aujourd\'hui</span>'
+          : '<span class="badge badge-green">À venir</span>';
+        el.innerHTML = `<table><thead><tr><th>Titre</th><th>Type</th><th>Date</th><th>Lieu</th><th>Statut</th><th>Visibilité</th><th></th></tr></thead><tbody>
+          ${list.map(e => `<tr>
+            <td class="td-truncate" style="max-width:200px">
+              ${e.is_featured ? '<span class="material-symbols-outlined" title="À la une" style="font-size:14px;color:var(--warn);font-variation-settings:\'FILL\' 1;vertical-align:middle">star</span> ' : ''}${e.title}
+            </td>
+            <td><span class="badge" style="background:${self.TYPE_COLORS[e.event_type] || '#79a894'}22;color:${self.TYPE_COLORS[e.event_type] || '#79a894'}">${self.TYPE_LABELS[e.event_type] || e.event_type}</span></td>
+            <td style="white-space:nowrap">${fmtDate(e.event_date)}</td>
+            <td class="td-truncate" style="max-width:140px">${e.is_online ? '<span class="material-symbols-outlined" style="font-size:13px;vertical-align:-2px">language</span> En ligne' : (e.location || '—')}</td>
+            <td>${statusBadge(e.status)}</td>
+            <td>
+              <button class="btn btn-sm ${e.is_published ? 'btn-success' : 'btn-ghost'}" onclick="SP.sections.events.togglePublish(${e.id}, ${!e.is_published})" title="${e.is_published ? 'Cliquez pour dépublier' : 'Cliquez pour publier'}">
+                ${e.is_published ? 'Publié' : 'Masqué'}
+              </button>
+            </td>
+            <td class="td-actions">
+              <button class="btn btn-ghost btn-icon" onclick="SP.sections.events.openModal(${e.id})" title="Modifier"><span class="material-symbols-outlined" style="font-size:16px">edit</span></button>
+              <button class="btn btn-danger btn-icon" onclick="SP.sections.events.remove(${e.id})" title="Supprimer"><span class="material-symbols-outlined" style="font-size:16px">delete</span></button>
+            </td>
+          </tr>`).join('')}
+        </tbody></table>`;
+      },
+
+      openModal(id) {
+        const e = id ? SP.sections.events._list.find(x => x.id === id) : null;
+        document.getElementById('event-modal-title').textContent = e ? 'Modifier l\'événement' : 'Nouvel événement';
+        document.getElementById('evt-id').value       = e ? e.id : '';
+        document.getElementById('evt-title').value    = e ? e.title : '';
+        document.getElementById('evt-desc').value     = e ? e.description : '';
+        document.getElementById('evt-type').value     = e ? e.event_type : 'autre';
+        document.getElementById('evt-location').value = e ? (e.location || '') : '';
+        document.getElementById('evt-date').value     = e && e.event_date ? e.event_date.slice(0, 16) : '';
+        document.getElementById('evt-end').value      = e && e.end_date ? e.end_date.slice(0, 16) : '';
+        document.getElementById('evt-online').checked = e ? !!e.is_online : false;
+        document.getElementById('evt-online-url-field').style.display = (e && e.is_online) ? '' : 'none';
+        document.getElementById('evt-online-url').value = e ? (e.online_url || '') : '';
+        document.getElementById('evt-reg-url').value  = e ? (e.registration_url || '') : '';
+        document.getElementById('evt-published').checked = e ? !!e.is_published : true;
+        document.getElementById('evt-featured').checked  = e ? !!e.is_featured : false;
+        SP.openModal('modal-event');
+      },
+
+      async save() {
+        const id    = document.getElementById('evt-id').value;
+        const title = document.getElementById('evt-title').value.trim();
+        const desc  = document.getElementById('evt-desc').value.trim();
+        const date  = document.getElementById('evt-date').value;
+        if (!title) { SP.toast('Le titre est obligatoire.', 'error'); return; }
+        if (!desc)  { SP.toast('La description est obligatoire.', 'error'); return; }
+        if (!date)  { SP.toast('La date de l\'événement est obligatoire.', 'error'); return; }
+        const body = {
+          title, description: desc,
+          event_type:       document.getElementById('evt-type').value,
+          event_date:       date,
+          end_date:         document.getElementById('evt-end').value || null,
+          location:         document.getElementById('evt-location').value.trim(),
+          is_online:        document.getElementById('evt-online').checked,
+          online_url:       document.getElementById('evt-online-url').value.trim(),
+          registration_url: document.getElementById('evt-reg-url').value.trim(),
+          is_published:     document.getElementById('evt-published').checked,
+          is_featured:      document.getElementById('evt-featured').checked,
+        };
+        const btn = document.getElementById('evt-save-btn');
+        btn.disabled = true;
+        try {
+          if (id) { await SP.put(`/events/${id}/update/`, body); }
+          else    { await SP.post('/events/create/', body); }
+          SP.closeModal('modal-event');
+          SP.toast(id ? 'Événement mis à jour !' : 'Événement créé ! Il apparaît sur la page /evenements/ du site.');
+          SP.sections.events.load();
+        } catch(e) { SP.toast('Erreur : ' + e.message, 'error'); }
+        finally { btn.disabled = false; }
+      },
+
+      async togglePublish(id, publish) {
+        try {
+          await SP.patch(`/events/${id}/update/`, { is_published: publish });
+          SP.toast(publish ? 'Événement publié sur le site.' : 'Événement masqué du site.');
+          SP.sections.events.load();
+        } catch(e) { SP.toast('Erreur : ' + e.message, 'error'); }
+      },
+
+      remove(id) {
+        const e = SP.sections.events._list.find(x => x.id === id);
+        SP.confirm('Supprimer l\'événement', `« ${e ? e.title : id} » sera définitivement supprimé.`, async () => {
+          try {
+            await SP.del(`/events/${id}/delete/`);
+            SP.toast('Événement supprimé.');
+            SP.sections.events.load();
+          } catch(err) { SP.toast('Erreur : ' + err.message, 'error'); }
+        });
+      },
     },
 
     /* ── PODCASTS ── */
@@ -1460,58 +2217,6 @@ const SP = {
       },
     },
 
-    /* ── LIVES ── */
-    lives: {
-      _all: [],
-      setFilter(f) { SP.state.liveFilter=f; SP.sections.lives.applyFilter(); },
-      async load() {
-        document.getElementById('lives-grid').innerHTML = '<div class="loading"><span class="material-symbols-outlined spin">progress_activity</span> Chargement…</div>';
-        try {
-          const d = await SP.get('/livestreams/');
-          SP.sections.lives._all = d.livestreams || [];
-          SP.sections.lives.applyFilter();
-        } catch(e) { SP.toast('Erreur lives: ' + e.message, 'error'); }
-      },
-      applyFilter() {
-        const filter = SP.state.liveFilter;
-        const lives = filter ? SP.sections.lives._all.filter(l=>l.status===filter) : SP.sections.lives._all;
-        SP.sections.lives.render(lives);
-      },
-      render(lives) {
-        const grid = document.getElementById('lives-grid');
-        if (!lives.length) { grid.innerHTML='<div class="empty" style="grid-column:1/-1"><span class="material-symbols-outlined">sensors</span><p>Aucun live</p></div>'; return; }
-        const platforms = { youtube:{bg:'#ff0000',color:'#fff',label:'YT'}, facebook:{bg:'#1877f2',color:'#fff',label:'FB'}, instagram:{bg:'#e1306c',color:'#fff',label:'IG'}, twitch:{bg:'#9147ff',color:'#fff',label:'TW'}, other:{bg:'#5a7a5c',color:'#fff',label:'•'} };
-        const statusBadge = {
-          live:`<span class="badge badge-red"><div class="dot dot-yellow"></div>EN DIRECT</span>`,
-          scheduled:`<span class="badge badge-blue">Programmé</span>`,
-          ended:`<span class="badge badge-gray">Terminé</span>`,
-        };
-        grid.innerHTML = lives.map(l=>{
-          const p = platforms[l.platform] || platforms.other;
-          const isLive = l.status==='live';
-          return `<div class="live-card ${isLive?'is-live':''}">
-            <div class="live-card-header">
-              <div class="live-card-platform">
-                <div class="live-platform-icon" style="background:${p.bg};color:${p.color}">${p.label}</div>
-                <div>
-                  <div class="live-card h3" style="font-size:.95rem;font-weight:700">${l.title}</div>
-                  ${statusBadge[l.status]||''}
-                </div>
-              </div>
-            </div>
-            ${l.description?`<p>${l.description}</p>`:''}
-            ${l.stream_url?`<div class="live-card-url"><span class="material-symbols-outlined" style="font-size:15px">link</span><a href="${l.stream_url}" target="_blank" style="color:var(--info);word-break:break-all;font-size:.73rem">${l.stream_url.substring(0,55)}${l.stream_url.length>55?'…':''}</a></div>`:''}
-            <div class="live-card-actions">
-              ${!isLive ? `<button class="btn btn-danger btn-sm" onclick="SP.updateLiveStatus(${l.id},'live')"><span class="material-symbols-outlined" style="font-size:15px;font-variation-settings:'FILL' 1">sensors</span>Lancer sur le site</button>` : ''}
-              ${isLive  ? `<button class="btn btn-warn btn-sm" onclick="SP.updateLiveStatus(${l.id},'ended')"><span class="material-symbols-outlined" style="font-size:15px">stop_circle</span>Arrêter le live</button>` : ''}
-              ${!isLive && l.status!=='scheduled' ? '' : `<button class="btn btn-ghost btn-sm" onclick="SP.updateLiveStatus(${l.id},'scheduled')"><span class="material-symbols-outlined" style="font-size:15px">schedule</span>Programmer</button>`}
-              <button class="btn btn-ghost btn-sm btn-icon" onclick='SP.openLiveModal(${JSON.stringify(l)})'><span class="material-symbols-outlined" style="font-size:15px">edit</span></button>
-              <button class="btn btn-danger btn-sm btn-icon" onclick="SP.deleteLive(${l.id},'${l.title.replace(/'/g,"\\'")}')"><span class="material-symbols-outlined" style="font-size:15px">delete</span></button>
-            </div>
-          </div>`;
-        }).join('');
-      },
-    },
 
     /* ── COMMENTS ── */
     comments: {
@@ -1557,6 +2262,7 @@ const SP = {
 
     /* ── MESSAGES ── */
     messages: {
+      _list: [],
       setFilter(f) { SP.state.messageFilter=f; SP.sections.messages.load(); },
       async markAllRead() {
         try { await SP.post('/messages/mark-all-read/'); SP.toast('Tous les messages marqués comme lus.'); SP.sections.messages.load(); }
@@ -1571,9 +2277,10 @@ const SP = {
           const badge = document.getElementById('badge-messages');
           badge.textContent = stats.unread||0; badge.style.display=(stats.unread||0)>0?'':'none';
           const msgs = d.messages||[];
+          SP.sections.messages._list = msgs;
           if (!msgs.length) { document.getElementById('messages-body').innerHTML='<div class="empty"><span class="material-symbols-outlined">mail</span><p>Aucun message</p></div>'; return; }
           document.getElementById('messages-body').innerHTML = msgs.map(m=>`
-            <div class="msg-item ${!m.read?'msg-unread':''}" onclick="SP.sections.messages.view(${JSON.stringify(m).replace(/'/g,'&#39;')})">
+            <div class="msg-item ${!m.read?'msg-unread':''}" onclick="SP.sections.messages.viewById(${m.id})">
               ${!m.read?'<div class="msg-unread-dot"></div>':'<div style="width:7px"></div>'}
               <div class="msg-avatar">${(m.name||'?')[0].toUpperCase()}</div>
               <div class="msg-body">
@@ -1584,13 +2291,25 @@ const SP = {
             </div>`).join('');
         } catch(e) { SP.toast('Erreur messages: ' + e.message, 'error'); }
       },
+      viewById(id) {
+        const m = SP.sections.messages._list.find(x => x.id === id);
+        if (m) SP.sections.messages.view(m);
+      },
       async view(m) {
         document.getElementById('msg-modal-from').textContent    = m.name||'Anonyme';
         document.getElementById('msg-modal-email').textContent   = m.email||'';
         document.getElementById('msg-modal-date').textContent    = m.created_at;
         document.getElementById('msg-modal-subject').textContent = m.subject||'(sans objet)';
         document.getElementById('msg-modal-body').textContent    = m.message||'';
-        document.getElementById('msg-modal-reply-btn').href      = `mailto:${m.email}?subject=Re: ${encodeURIComponent(m.subject||'')}`;
+        const replyBtn = document.getElementById('msg-modal-reply-btn');
+        if (m.email) {
+          const subject = encodeURIComponent('Re: ' + (m.subject||''));
+          const quoted  = encodeURIComponent(`\n\n---\nLe ${m.created_at}, ${m.name||'Anonyme'} a écrit :\n${m.message||''}`);
+          replyBtn.href = `mailto:${m.email}?subject=${subject}&body=${quoted}`;
+          replyBtn.style.display = '';
+        } else {
+          replyBtn.style.display = 'none';
+        }
         document.getElementById('msg-modal-delete-btn').onclick  = () => { SP.closeModal('modal-message'); SP.sections.messages.del(m.id); };
         SP.openModal('modal-message');
         if (!m.read) {
@@ -1608,38 +2327,54 @@ const SP = {
 
     /* ── SUBSCRIBERS ── */
     subscribers: {
-      _data: [],
+      _all: [],
+      _timer: null,
+      search(q) {
+        clearTimeout(SP.sections.subscribers._timer);
+        SP.sections.subscribers._timer = setTimeout(() => SP.sections.subscribers.render(q), 250);
+      },
       async load() {
-        document.getElementById('subscribers-body').innerHTML='<div class="loading"><span class="material-symbols-outlined spin">progress_activity</span></div>';
+        document.getElementById('subscribers-body').innerHTML = '<div class="loading"><span class="material-symbols-outlined spin">progress_activity</span></div>';
         try {
           const d = await SP.get('/subscriptions/');
-          SP.sections.subscribers._data = d.subscriptions||[];
-          const stats = d.stats||{};
-          document.getElementById('sub-count').textContent = `Abonnés (${stats.total||0} · ${stats.active||0} actifs)`;
-          const subs = d.subscriptions||[];
-          if (!subs.length) { document.getElementById('subscribers-body').innerHTML='<div class="empty"><span class="material-symbols-outlined">group</span><p>Aucun abonné</p></div>'; return; }
-          document.getElementById('subscribers-body').innerHTML = `<table><thead><tr><th>Nom</th><th>Email</th><th>Podcasts</th><th>Vidéos</th><th>Lives</th><th>Statut</th><th>Date</th></tr></thead><tbody>
-            ${subs.map(s=>`<tr>
-              <td style="font-weight:600">${s.first_name||''} ${s.last_name||''}</td>
-              <td style="font-size:.82rem;color:var(--muted)">${s.email}</td>
-              <td>${s.notify_podcasts?'<span class="badge badge-green">✓</span>':'<span class="badge badge-gray">—</span>'}</td>
-              <td>${s.notify_videos?'<span class="badge badge-green">✓</span>':'<span class="badge badge-gray">—</span>'}</td>
-              <td>${s.notify_live?'<span class="badge badge-green">✓</span>':'<span class="badge badge-gray">—</span>'}</td>
-              <td><span class="badge ${s.is_active?'badge-green':'badge-red'}">${s.is_active?'Actif':'Inactif'}</span></td>
-              <td style="font-size:.75rem;color:var(--muted)">${s.created_at}</td>
-            </tr>`).join('')}
-          </tbody></table>`;
-        } catch(e) { SP.toast('Erreur abonnés: ' + e.message, 'error'); }
+          SP.sections.subscribers._all = d.subscriptions || [];
+          SP.sections.subscribers.render(document.getElementById('subscriber-search').value);
+        } catch (e) { SP.toast('Erreur abonnés: ' + e.message, 'error'); }
       },
-      exportCsv() {
-        const subs = SP.sections.subscribers._data;
-        if (!subs.length) { SP.toast('Pas de données à exporter.', 'info'); return; }
-        const header = 'Prénom,Nom,Email,Podcasts,Vidéos,Lives,Actif,Date';
-        const rows = subs.map(s => [s.first_name,s.last_name,s.email,s.notify_podcasts,s.notify_videos,s.notify_live,s.is_active,s.created_at].join(','));
-        const csv = [header,...rows].join('\n');
-        const a = document.createElement('a'); a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
-        a.download = 'safeplace-abonnes.csv'; a.click();
-        SP.toast('Export CSV téléchargé.', 'success');
+      render(q) {
+        const stats = SP.sections.subscribers._all;
+        const needle = (q || '').trim().toLowerCase();
+        const items = needle
+          ? stats.filter(s => `${s.first_name} ${s.last_name} ${s.email}`.toLowerCase().includes(needle))
+          : stats;
+        const active = SP.sections.subscribers._all.filter(s => s.is_active).length;
+        document.getElementById('subscribers-count').textContent = `Abonnés (${SP.sections.subscribers._all.length} total · ${active} actifs)`;
+        const el = document.getElementById('subscribers-body');
+        if (!items.length) { el.innerHTML = '<div class="empty"><span class="material-symbols-outlined">group</span><p>Aucun abonné</p></div>'; return; }
+        const notifTag = (on, label) => `<span class="badge ${on ? 'badge-green' : 'badge-gray'}" style="margin-right:4px">${label}</span>`;
+        el.innerHTML = `<table><thead><tr><th>Nom</th><th>Email</th><th>Notifications</th><th>Statut</th><th>Depuis</th><th>Actions</th></tr></thead><tbody>
+          ${items.map(s => `<tr>
+            <td>${(s.first_name || '') + ' ' + (s.last_name || '')}</td>
+            <td class="td-truncate">${s.email}</td>
+            <td>${notifTag(s.notify_podcasts, 'Podcasts')}${notifTag(s.notify_live, 'Lives')}${notifTag(s.notify_videos, 'Vidéos')}</td>
+            <td><span class="badge ${s.is_active ? 'badge-green' : 'badge-gray'}">${s.is_active ? 'Actif' : 'Inactif'}</span></td>
+            <td style="font-size:.75rem;color:var(--muted)">${s.created_at}</td>
+            <td class="td-actions">
+              <button class="btn btn-danger btn-sm btn-icon" title="Supprimer" onclick="SP.sections.subscribers.del(${s.id},'${(s.first_name + ' ' + s.last_name).replace(/'/g, "\\'")}')">
+                <span class="material-symbols-outlined" style="font-size:16px">delete</span>
+              </button>
+            </td>
+          </tr>`).join('')}
+        </tbody></table>`;
+      },
+      del(id, name) {
+        SP.confirm('Supprimer l\'abonné', `« ${name || 'Cet abonné'} » sera définitivement retiré de la liste des abonnés.`, async () => {
+          try {
+            await SP.del(`/subscriptions/${id}/delete/`);
+            SP.toast('Abonné supprimé.');
+            SP.sections.subscribers.load();
+          } catch (e) { SP.toast('Erreur: ' + e.message, 'error'); }
+        });
       },
     },
   },
@@ -1699,161 +2434,463 @@ const SP = {
 
 };
 
-/* ═══════════════════════════════════════════════
-   LIVE NATIF — diffusion directe (audio ou vidéo)
-═══════════════════════════════════════════════ */
-SP.nativeLive = (function() {
-  var _stream = null, _recorder = null, _sid = null;
-  var _analyser = null, _vuAnim = null;
-  var _timerInterval = null, _seconds = 0;
+/* ═══════════════════════════════════════
+   MULTISTREAM ENGINE
+═══════════════════════════════════════ */
+const MS = {
+  quality: '720p',
+  /* Presets synchronisés avec MultiStreamConfig.QUALITY_SETTINGS côté serveur */
+  QUALITY_PRESETS: {
+    '360p':  { width: 640,  height: 360,  vbr: 800_000 },
+    '480p':  { width: 854,  height: 480,  vbr: 1_500_000 },
+    '720p':  { width: 1280, height: 720,  vbr: 2_500_000 },
+    '1080p': { width: 1920, height: 1080, vbr: 4_500_000 },
+  },
+  timerInterval: null,
+  startTime: null,
+  _cfg: { youtube: false, tiktok: false, instagram: false, custom: false },
+  stream: null,
+  camOn: false,
+  micOn: true,
+  isLive: false,
 
-  function fmt(s) {
-    return String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0');
-  }
+  async load() {
+    try {
+      const d = await SP.get('/multistream/config/');
+      MS._updateUI(d);
+    } catch(e) { MS._alert('Erreur de connexion : ' + e.message, 'error'); }
+    MS.loadDevices();
+  },
 
-  function vuTick() {
-    if (!_analyser) return;
-    var buf = new Uint8Array(_analyser.frequencyBinCount);
-    _analyser.getByteFrequencyData(buf);
-    var bars = document.querySelectorAll('#nlp-vu div');
-    var step = Math.floor(buf.length / bars.length);
-    bars.forEach(function(b, i) {
-      var v = (buf[i * step] || 0) / 255;
-      b.style.height = Math.max(4, Math.round(v * 36)) + 'px';
-    });
-    _vuAnim = requestAnimationFrame(vuTick);
-  }
-
-  function apiFetch(method, path, body, isBinary) {
-    var headers = { 'X-API-KEY': SP.cfg.key };
-    var opts = { method: method, headers: headers };
-    if (body) {
-      if (isBinary) { headers['Content-Type'] = 'application/octet-stream'; opts.body = body; }
-      else { headers['Content-Type'] = 'application/json'; opts.body = JSON.stringify(body); }
+  /* ── CAMÉRA ── */
+  async toggleCamera() {
+    if (MS.camOn) {
+      if (MS.stream) { MS.stream.getVideoTracks().forEach(t => t.stop()); }
+      MS.camOn = false;
+      document.getElementById('ms-preview-video').srcObject = null;
+      document.getElementById('ms-preview-off').style.display = 'flex';
+      document.getElementById('ms-btn-cam').classList.remove('active');
+      document.getElementById('ms-icon-cam').textContent = 'videocam';
+      document.getElementById('ms-lbl-cam').textContent = 'Activer';
+      return;
     }
-    return fetch(SP.cfg.base + '/api/v1' + path, opts);
-  }
+    await MS._startCamera();
+  },
 
-  return {
-    toggle() {
-      var panel = document.getElementById('native-live-panel');
-      if (panel.style.display === 'none') this.show(); else if (!_sid) this.hide();
-    },
+  async _startCamera() {
+    try {
+      const camId = document.getElementById('ms-sel-camera').value;
+      const micId = document.getElementById('ms-sel-mic').value;
+      const q = MS.QUALITY_PRESETS[MS.quality] || MS.QUALITY_PRESETS['720p'];
+      const videoC = camId ? { deviceId: { exact: camId }, width:{ideal:q.width}, height:{ideal:q.height} }
+                           : { width:{ideal:q.width}, height:{ideal:q.height} };
+      const audioC = micId ? { deviceId: { exact: micId } } : true;
+      if (MS.stream) MS.stream.getTracks().forEach(t => t.stop());
+      MS.stream = await navigator.mediaDevices.getUserMedia({ video: videoC, audio: audioC });
+      const vid = document.getElementById('ms-preview-video');
+      vid.srcObject = MS.stream;
+      document.getElementById('ms-preview-off').style.display = 'none';
+      MS.camOn = true;
+      MS.micOn = true;
+      document.getElementById('ms-btn-cam').classList.add('active');
+      document.getElementById('ms-icon-cam').textContent = 'videocam';
+      document.getElementById('ms-lbl-cam').textContent = 'Caméra on';
+      MS._alert('Caméra activée en ' + MS.quality + '. Cliquez GO LIVE pour démarrer.', 'info');
+      await MS.loadDevices();
+    } catch(e) {
+      MS._alert('Impossible d\'accéder à la caméra : ' + e.message, 'error');
+    }
+  },
 
-    show() {
-      document.getElementById('native-live-panel').style.display = 'block';
-      document.getElementById('nlp-setup').style.display = 'block';
-      document.getElementById('nlp-live').style.display = 'none';
-      var t = document.getElementById('nlp-title');
-      if (t) t.value = '';
-    },
+  toggleMic() {
+    if (!MS.stream) return;
+    MS.micOn = !MS.micOn;
+    MS.stream.getAudioTracks().forEach(t => t.enabled = MS.micOn);
+    document.getElementById('ms-icon-mic').textContent = MS.micOn ? 'mic' : 'mic_off';
+    document.getElementById('ms-lbl-mic').textContent  = MS.micOn ? 'Micro on' : 'Micro off';
+    document.getElementById('ms-btn-mic').classList.toggle('active', MS.micOn);
+  },
 
-    hide() {
-      if (_sid) { this.stop(); return; }
-      document.getElementById('native-live-panel').style.display = 'none';
-    },
+  async changeCamera() {
+    if (MS.camOn) await MS._startCamera();
+  },
 
-    async start(mode) {
-      var constraints = mode === 'video'
-        ? { audio: true, video: { width: 1280, height: 720 } }
-        : { audio: true, video: false };
+  async changeMic() {
+    if (MS.camOn) await MS._startCamera();
+  },
 
-      var stream;
+  async loadDevices() {
+    try {
+      const devices = await navigator.mediaDevices.enumerateDevices();
+      const camSel = document.getElementById('ms-sel-camera');
+      const micSel = document.getElementById('ms-sel-mic');
+      const prevCam = camSel.value;
+      const prevMic = micSel.value;
+      camSel.innerHTML = '';
+      micSel.innerHTML = '<option value="">Micro par défaut</option>';
+      let ci = 0;
+      devices.forEach(d => {
+        const o = document.createElement('option');
+        o.value = d.deviceId;
+        if (d.kind === 'videoinput') {
+          o.text = d.label || `Caméra ${++ci}`;
+          if (/droidcam|ivcam|epoccam|obs|virtual|loopback/i.test(d.label)) o.text = o.text + ' (téléphone/virtuelle)';
+          camSel.appendChild(o);
+        } else if (d.kind === 'audioinput') {
+          o.text = d.label || `Micro ${micSel.options.length}`;
+          micSel.appendChild(o);
+        }
+      });
+      if (!camSel.options.length) camSel.innerHTML = '<option value="">Aucune caméra détectée</option>';
+      if (prevCam) camSel.value = prevCam;
+      if (prevMic) micSel.value = prevMic;
+    } catch(e) {}
+  },
+
+  async refreshDevices() {
+    await MS.loadDevices();
+    MS._alert('Liste des sources actualisée.', 'info');
+  },
+
+  async showCamPicker() {
+    // Charger les devices si pas encore fait
+    const camSel = document.getElementById('ms-sel-camera');
+    if (camSel.options.length <= 1 && !camSel.options[0]?.value) {
       try {
-        stream = await navigator.mediaDevices.getUserMedia(constraints);
-      } catch(e) {
-        SP.toast('Accès micro/caméra refusé : ' + e.message, 'error');
-        return;
-      }
-      _stream = stream;
-
-      // VU meter
-      try {
-        var ctx = new AudioContext();
-        _analyser = ctx.createAnalyser();
-        _analyser.fftSize = 64;
-        ctx.createMediaStreamSource(stream).connect(_analyser);
-        vuTick();
+        // Demander permission avant d'énumérer
+        await navigator.mediaDevices.getUserMedia({ video: true, audio: false }).then(s => s.getTracks().forEach(t => t.stop())).catch(() => {});
+        await MS.loadDevices();
       } catch(e) {}
-
-      // Aperçu vidéo
-      var preview = document.getElementById('nlp-preview');
-      if (mode === 'video') { preview.srcObject = stream; preview.style.display = 'block'; }
-      else { preview.style.display = 'none'; }
-
-      // Choisir le format WebM
-      var hasVideo = mode === 'video';
-      var mime = hasVideo
-        ? (MediaRecorder.isTypeSupported('video/webm;codecs=vp8,opus') ? 'video/webm;codecs=vp8,opus' : 'video/webm')
-        : (MediaRecorder.isTypeSupported('audio/webm;codecs=opus')      ? 'audio/webm;codecs=opus'     : 'audio/webm');
-
-      var title = (document.getElementById('nlp-title').value || 'Live SafePlace').trim();
-
-      // Démarrer la session sur le serveur
-      var res, data;
-      try {
-        res = await apiFetch('POST', '/live/native/start/', { title: title, mime_type: mime });
-        data = await res.json();
-        if (!res.ok) throw new Error(data.error || 'Erreur serveur');
-      } catch(e) {
-        SP.toast('Impossible de démarrer : ' + e.message, 'error');
-        stream.getTracks().forEach(t => t.stop());
-        _stream = null;
-        return;
-      }
-      _sid = data.stream_id;
-
-      // Passer à la vue "en live"
-      document.getElementById('nlp-setup').style.display = 'none';
-      document.getElementById('nlp-live').style.display = 'block';
-      document.getElementById('nlp-status').textContent = 'En direct';
-      document.getElementById('nlp-desc').textContent = hasVideo
-        ? 'Diffusion vidéo en cours — vos spectateurs vous voient en direct.'
-        : 'Diffusion audio en cours — vos auditeurs vous entendent en direct.';
-      var liveLink = document.getElementById('nlp-link');
-      if (liveLink) liveLink.href = SP.cfg.base.replace(/\/api.*/, '') + '/live/';
-
-      // Bouton dashboard : changer en rouge
-      var btn = document.getElementById('btn-native-live');
-      if (btn) { btn.className = 'btn btn-danger'; btn.innerHTML = '<span class="material-symbols-outlined" style="font-size:16px;font-variation-settings:\'FILL\' 1">stop_circle</span> Arrêter le live'; }
-
-      // Chrono
-      _seconds = 0;
-      _timerInterval = setInterval(function() {
-        _seconds++;
-        var el = document.getElementById('nlp-timer');
-        if (el) el.textContent = fmt(_seconds);
-      }, 1000);
-
-      // MediaRecorder → push chunks
-      _recorder = new MediaRecorder(stream, { mimeType: mime });
-      _recorder.ondataavailable = function(e) {
-        if (!e.data || e.data.size === 0 || !_sid) return;
-        apiFetch('POST', '/live/native/' + _sid + '/push/', e.data, true).catch(() => {});
-      };
-      _recorder.start(500);
-    },
-
-    async stop() {
-      if (_recorder) { try { _recorder.stop(); } catch(e) {} _recorder = null; }
-      if (_stream)   { _stream.getTracks().forEach(t => t.stop()); _stream = null; }
-      if (_vuAnim)   { cancelAnimationFrame(_vuAnim); _vuAnim = null; }
-      if (_timerInterval) { clearInterval(_timerInterval); _timerInterval = null; }
-      var preview = document.getElementById('nlp-preview');
-      if (preview) { preview.srcObject = null; preview.style.display = 'none'; }
-      if (_sid) {
-        try { await apiFetch('POST', '/live/native/' + _sid + '/stop/'); } catch(e) {}
-        _sid = null;
-      }
-      // Reset panel
-      document.getElementById('native-live-panel').style.display = 'none';
-      var btn = document.getElementById('btn-native-live');
-      if (btn) { btn.className = 'btn btn-success'; btn.innerHTML = '<span class="material-symbols-outlined" style="font-size:16px;font-variation-settings:\'FILL\' 1">mic</span> Live Natif'; }
-      SP.toast('Live terminé.', 'success');
-      SP.sections.lives.load();
     }
-  };
-})();
+    const list = document.getElementById('ms-cam-picker-list');
+    const currentVal = camSel.value;
+    const opts = Array.from(camSel.options).filter(o => o.value);
+    list.innerHTML = '';
+    if (!opts.length) {
+      list.innerHTML = '<div class="ms-cam-picker-empty">Aucune caméra détectée.<br>Branchez DroidCam / iVCam puis cliquez Actualiser.</div>';
+    } else {
+      opts.forEach(opt => {
+        const isVirtual = /droidcam|ivcam|epoccam|obs|virtual|loopback|smartphone/i.test(opt.text);
+        const btn = document.createElement('button');
+        btn.className = 'ms-cam-picker-item' + (opt.value === currentVal ? ' active' : '');
+        btn.innerHTML = `<span class="material-symbols-outlined">${isVirtual ? 'smartphone' : 'videocam'}</span><span style="flex:1">${opt.text}</span>${opt.value === currentVal ? '<span class="material-symbols-outlined" style="font-size:15px;color:var(--accent)">check_circle</span>' : ''}`;
+        btn.onclick = () => MS.switchSource(opt.value);
+        list.appendChild(btn);
+      });
+    }
+    document.getElementById('ms-cam-picker').classList.add('open');
+  },
+
+  hideCamPicker() {
+    document.getElementById('ms-cam-picker').classList.remove('open');
+  },
+
+  async switchSource(deviceId) {
+    const camSel = document.getElementById('ms-sel-camera');
+    camSel.value = deviceId;
+    MS.hideCamPicker();
+    if (MS.camOn) {
+      await MS._startCamera();
+    } else {
+      MS._alert('Source sélectionnée. Cliquez "Activer" pour démarrer la caméra.', 'info');
+    }
+  },
+
+  _updateUI(d) {
+    // FFmpeg
+    const ffOk = d.ffmpeg_available;
+    document.getElementById('ms-stat-ffmpeg').innerHTML = ffOk
+      ? '<span class="material-symbols-outlined" style="font-size:13px;vertical-align:-2px">check_circle</span> Disponible'
+      : '<span class="material-symbols-outlined" style="font-size:13px;vertical-align:-2px">cancel</span> Non installé';
+    document.getElementById('ms-stat-ffmpeg').style.color = ffOk ? 'var(--accent)' : 'var(--danger)';
+    document.getElementById('ms-ffmpeg-warn').style.display = ffOk ? 'none' : '';
+
+    // Clés configurées : badges, pills et boutons Effacer
+    MS._cfg = { youtube: d.youtube_configured, tiktok: d.tiktok_configured, instagram: d.instagram_configured, custom: d.custom_configured };
+    const bm = { youtube:'ms-badge-yt', tiktok:'ms-badge-tt', instagram:'ms-badge-ig', custom:'ms-badge-cu' };
+    const pm = { youtube:'mspill-youtube', tiktok:'mspill-tiktok', instagram:'mspill-instagram', custom:'mspill-custom' };
+    const cm = { youtube:'ms-clear-yt', tiktok:'ms-clear-tt', instagram:'ms-clear-ig', custom:'ms-clear-cu' };
+    Object.entries(MS._cfg).forEach(([k, has]) => {
+      document.getElementById(bm[k])?.classList.toggle('on', has);
+      document.getElementById(cm[k])?.classList.toggle('on', has);
+      const pill = document.getElementById(pm[k]);
+      if (pill) pill.classList.toggle('on', has);
+    });
+
+    // Titre + lien de visionnage (ne pas écraser une saisie en cours)
+    const titleEl = document.getElementById('ms-title');
+    if (titleEl && document.activeElement !== titleEl) titleEl.value = d.title || '';
+    const watchEl = document.getElementById('ms-watch');
+    if (watchEl && document.activeElement !== watchEl) watchEl.value = d.watch_url || '';
+
+    // Qualité
+    if (d.video_quality) {
+      document.querySelectorAll('#ms-quality-grid .q-opt').forEach(el => {
+        el.classList.toggle('active', el.dataset.q === d.video_quality);
+      });
+      MS.quality = d.video_quality;
+    }
+    document.getElementById('ms-stat-quality').textContent = MS.quality;
+
+    // Statut
+    MS._setStatus(d.status || 'idle', d.platforms || []);
+
+    // Live déjà en cours (ex: rechargement de la page) → reprendre le chrono serveur
+    if (d.status === 'live' && d.started_at) {
+      MS.isLive = true;
+      MS._startTimer(new Date(d.started_at).getTime());
+      MS._startStatusWatch();
+    } else {
+      MS.isLive = false;
+    }
+
+    // Stats
+    document.getElementById('ms-stat-platforms').textContent = (d.platforms || []).join(', ') || '—';
+
+    // Badge sidebar
+    const lb = document.getElementById('badge-lives');
+    const isLive = d.status === 'live';
+    lb.style.display = isLive ? '' : 'none';
+  },
+
+  _setStatus(status, platforms) {
+    const dot   = document.getElementById('ms-dot');
+    const label = document.getElementById('ms-status-label');
+    const sub   = document.getElementById('ms-status-sub');
+    const goBtn = document.getElementById('ms-go-btn');
+    const stopBtn = document.getElementById('ms-stop-btn');
+
+    dot.className = 'ms-dot' + (status === 'live' ? ' live' : status === 'error' ? ' error' : '');
+
+    if (status === 'live') {
+      label.innerHTML = '<span class="material-symbols-outlined" style="font-size:15px;vertical-align:-2px;color:#ff4455;font-variation-settings:\'FILL\' 1">radio_button_checked</span> EN DIRECT';
+      sub.textContent   = 'Diffusion en cours sur : ' + (platforms.join(', ') || '—');
+      goBtn.style.display  = 'none';
+      stopBtn.style.display = 'flex';
+      document.getElementById('ms-stat-status').textContent = 'EN DIRECT';
+      document.getElementById('ms-stat-status').style.color = 'var(--danger)';
+      // Pills live
+      ['mspill-youtube','mspill-tiktok','mspill-instagram','mspill-custom'].forEach(id => {
+        const p = document.getElementById(id);
+        if (p && p.classList.contains('on')) p.classList.add('live-on');
+      });
+    } else {
+      label.innerHTML = status === 'error'
+        ? '<span class="material-symbols-outlined" style="font-size:15px;vertical-align:-2px;color:var(--warn)">warning</span> Erreur'
+        : 'Arrêté';
+      sub.textContent   = status === 'error' ? 'Une erreur est survenue — vérifiez vos clés RTMP.' : 'Configurez vos clés RTMP et cliquez GO LIVE';
+      goBtn.style.display  = 'flex';
+      stopBtn.style.display = 'none';
+      document.getElementById('ms-stat-status').textContent = 'Arrêté';
+      document.getElementById('ms-stat-status').style.color = '';
+      document.querySelectorAll('.ms-pill').forEach(p => p.classList.remove('live-on'));
+      clearInterval(MS.timerInterval);
+      document.getElementById('ms-timer').classList.remove('on');
+      document.getElementById('ms-stat-duration').textContent = '—';
+    }
+  },
+
+  async saveConfig() {
+    const body = { video_quality: MS.quality };
+    const title = document.getElementById('ms-title').value.trim();
+    if (title) body.title = title;
+    body.watch_url = document.getElementById('ms-watch').value.trim();
+    const yt = document.getElementById('ms-yt').value.trim();
+    const tt = document.getElementById('ms-tt').value.trim();
+    const ig = document.getElementById('ms-ig').value.trim();
+    const cu = document.getElementById('ms-cu').value.trim();
+    if (yt) body.youtube_rtmp   = yt;
+    if (tt) body.tiktok_rtmp    = tt;
+    if (ig) body.instagram_rtmp = ig;
+    if (cu) body.custom_rtmp    = cu;
+    try {
+      const d = await SP.post('/multistream/config/', body);
+      ['ms-yt','ms-tt','ms-ig','ms-cu'].forEach(id => document.getElementById(id).value = '');
+      MS._updateUI(d);
+      SP.toast('Configuration sauvegardée !');
+      return true;
+    } catch(e) { SP.toast('Erreur : ' + e.message, 'error'); return false; }
+  },
+
+  clearKey(field) {
+    const names = { youtube_rtmp:'YouTube', tiktok_rtmp:'TikTok', instagram_rtmp:'Instagram', custom_rtmp:'Autre plateforme' };
+    SP.confirm('Effacer la clé ' + (names[field] || field),
+               'La clé RTMP enregistrée sera supprimée. Vous pourrez en saisir une nouvelle à tout moment.',
+               async () => {
+      try {
+        const d = await SP.post('/multistream/config/', { [field]: '__clear__' });
+        MS._updateUI(d);
+        SP.toast('Clé ' + (names[field] || field) + ' effacée.');
+      } catch(e) { SP.toast('Erreur : ' + e.message, 'error'); }
+    });
+  },
+
+  async goLive() {
+    const hasKeys = Object.values(MS._cfg).some(Boolean)
+      || ['ms-yt','ms-tt','ms-ig','ms-cu'].some(id => document.getElementById(id).value.trim());
+    if (!hasKeys) { MS._alert('Configurez au moins une clé RTMP (YouTube, TikTok, Instagram ou Autre).', 'error'); return; }
+
+    // Caméra pas encore active → on l'active automatiquement
+    if (!MS.stream || !MS.camOn) {
+      MS._alert('Activation de la caméra…', 'info');
+      await MS._startCamera();
+      if (!MS.stream || !MS.camOn) return; // refus de permission : _startCamera a affiché l'erreur
+    }
+
+    // Sauvegarder d'abord si des nouvelles clés/options sont saisies
+    const dirty = ['ms-yt','ms-tt','ms-ig','ms-cu'].some(id => document.getElementById(id).value.trim());
+    if (dirty) { if (!await MS.saveConfig()) return; }
+
+    try {
+      const d = await SP.post('/multistream/start/', {});
+      MS.isLive = true;
+      MS._alert('Stream démarré sur : ' + (d.platforms || []).join(', '), 'success');
+      MS._setStatus('live', d.platforms || []);
+      MS._startTimer(Date.now());
+      MS._startRecorder();
+      MS._startStatusWatch();
+      SP.toast('GO LIVE ! Diffusion démarrée.');
+      document.getElementById('badge-lives').style.display = '';
+    } catch(e) {
+      const msg = e.message || 'Erreur inconnue';
+      MS._alert('Erreur : ' + msg, 'error');
+      SP.toast('Erreur démarrage : ' + msg, 'error');
+    }
+  },
+
+  async stopLive() {
+    MS.isLive = false;
+    MS._stopRecorder();
+    clearInterval(MS.statusInterval);
+    try {
+      await SP.post('/multistream/stop/', {});
+      MS._setStatus('idle', []);
+      MS._alert('Stream arrêté.', 'info');
+      SP.toast('Stream arrêté.');
+      document.getElementById('badge-lives').style.display = 'none';
+    } catch(e) { SP.toast('Erreur arrêt : ' + e.message, 'error'); }
+  },
+
+  /* ── ENVOI VIDÉO : MediaRecorder → /multistream/ingest/ ── */
+  recorder: null,
+  _chunkQueue: [],
+  _sending: false,
+  statusInterval: null,
+
+  _startRecorder() {
+    if (!MS.stream) return;
+    const mimeType = MediaRecorder.isTypeSupported('video/webm;codecs=vp8,opus')
+      ? 'video/webm;codecs=vp8,opus' : 'video/webm';
+    const q = MS.QUALITY_PRESETS[MS.quality] || MS.QUALITY_PRESETS['720p'];
+    MS._chunkQueue = [];
+    MS._sending = false;
+    MS.recorder = new MediaRecorder(MS.stream, { mimeType, videoBitsPerSecond: q.vbr, audioBitsPerSecond: 128_000 });
+    MS.recorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) { MS._chunkQueue.push(e.data); MS._flushQueue(); } };
+    MS.recorder.start(1000); // chunks d'1 seconde
+  },
+
+  _stopRecorder() {
+    if (MS.recorder) { try { MS.recorder.stop(); } catch(e) {} MS.recorder = null; }
+    MS._chunkQueue = [];
+  },
+
+  async _flushQueue() {
+    if (MS._sending) return;
+    MS._sending = true;
+    while (MS._chunkQueue.length && MS.recorder) {
+      const blob = MS._chunkQueue.shift();
+      try {
+        const r = await fetch(SP.cfg.base + '/api/v1/multistream/ingest/', {
+          method: 'POST',
+          headers: { 'X-API-KEY': SP.cfg.key, 'Content-Type': 'application/octet-stream' },
+          body: blob,
+        });
+        if (!r.ok) {
+          const d = await r.json().catch(() => ({}));
+          if (d.ffmpeg_crash || d.error) {
+            MS._alert('Le serveur de diffusion s\'est arrêté : ' + (d.stderr || d.error || 'erreur inconnue'), 'error');
+            MS.stopLive();
+            break;
+          }
+        }
+      } catch(e) { /* coupure réseau : on tente le chunk suivant */ }
+    }
+    MS._sending = false;
+  },
+
+  /* Surveillance serveur : détecte un crash FFmpeg même sans envoi de chunk */
+  _startStatusWatch() {
+    clearInterval(MS.statusInterval);
+    MS.statusInterval = setInterval(async () => {
+      try {
+        const d = await SP.get('/multistream/status/');
+        if (d.status === 'live') {
+          document.getElementById('ms-stat-platforms').textContent = (d.platforms || []).join(', ') || '—';
+        } else {
+          clearInterval(MS.statusInterval);
+          MS.isLive = false;
+          MS._stopRecorder();
+          if (d.status === 'error') {
+            MS._alert('Le serveur de diffusion s\'est arrêté : ' + (d.error || 'erreur inconnue'), 'error');
+          }
+          MS._setStatus(d.status || 'idle', []);
+          document.getElementById('badge-lives').style.display = 'none';
+        }
+      } catch(e) { /* réseau — on réessaie au prochain tick */ }
+    }, 10000);
+  },
+
+  _startTimer(startMs) {
+    MS.startTime = startMs || Date.now();
+    const timer = document.getElementById('ms-timer');
+    const dur   = document.getElementById('ms-stat-duration');
+    timer.classList.add('on');
+    clearInterval(MS.timerInterval);
+    MS.timerInterval = setInterval(() => {
+      const s = Math.floor((Date.now() - MS.startTime) / 1000);
+      const h = String(Math.floor(s / 3600)).padStart(2,'0');
+      const m = String(Math.floor((s % 3600) / 60)).padStart(2,'0');
+      const sc = String(s % 60).padStart(2,'0');
+      const txt = `${h}:${m}:${sc}`;
+      timer.textContent = txt;
+      dur.textContent   = txt;
+    }, 1000);
+  },
+
+  _alert(msg, type) {
+    const el = document.getElementById('ms-alert');
+    el.textContent = msg;
+    el.className = 'ms-alert ' + type;
+    el.style.display = 'block';
+    if (type !== 'error') setTimeout(() => el.style.display = 'none', 5000);
+  },
+};
+
+/* Quality selector — sauvegarde immédiate + application à la caméra */
+document.querySelectorAll('#ms-quality-grid .q-opt').forEach(el => {
+  el.addEventListener('click', async () => {
+    document.querySelectorAll('#ms-quality-grid .q-opt').forEach(x => x.classList.remove('active'));
+    el.classList.add('active');
+    MS.quality = el.dataset.q;
+    document.getElementById('ms-stat-quality').textContent = MS.quality;
+    try {
+      await SP.post('/multistream/config/', { video_quality: MS.quality });
+      if (MS.isLive) {
+        SP.toast('Qualité ' + MS.quality + ' enregistrée — appliquée au prochain live.', 'info');
+      } else if (MS.camOn) {
+        await MS._startCamera(); // re-capture à la nouvelle résolution
+        SP.toast('Qualité réglée sur ' + MS.quality + ' — caméra reconfigurée.');
+      } else {
+        SP.toast('Qualité réglée sur ' + MS.quality + '.');
+      }
+    } catch(e) { SP.toast('Erreur : ' + e.message, 'error'); }
+  });
+});
+
+/* Détection auto quand une caméra virtuelle se connecte */
+if (navigator.mediaDevices && navigator.mediaDevices.addEventListener) {
+  navigator.mediaDevices.addEventListener('devicechange', () => MS.loadDevices());
+}
 
 /* ═══ INIT ═══ */
 document.addEventListener('DOMContentLoaded', () => SP.boot());
